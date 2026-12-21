@@ -25,17 +25,53 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
+- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there becomes a navigable route, `_layout.tsx` files define navigators.
+- Route files are thin: they only import and render the screen component from `src/features/`. Never put logic, hooks, or components inside `src/app/`.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
+## Architecture
+
+### Feature colocation
+
+All code belonging to a feature lives inside `src/features/<name>/`. A feature folder looks like:
+
+```
+features/costs/
+├── components/       # components used only by this feature
+├── hooks/            # TanStack Query hooks for this feature's server data
+├── types.ts          # types scoped to this feature
+└── costs-screen.tsx  # the actual screen rendered by the route file
+```
+
+Use a single file for simple components. Create a subfolder only when the component needs its own subcomponents, tests, or separate types.
+
+### State management
+
+Use the right tool for each kind of state:
+
+- **TanStack Query** — server data (fetching, caching, mutations). Hooks live in `features/<name>/hooks/`.
+- **Zustand** — global client state (user session, global UI state). Stores live in `src/stores/`, one file per domain with a `-store` suffix.
+- **useState / useReducer** — local UI state that doesn't need to be shared.
+
+Never fetch API data directly inside a component. Always go through a TanStack Query hook.
+
+### Services layer
+
+`src/services/` contains all API calls, one file per domain (`costs.ts`, `groups.ts`, etc.). `client.ts` holds the base HTTP instance and interceptors. Features consume services only through TanStack Query hooks — never import services directly in components or screens.
+
+## TypeScript
+
+- Prefer `type` over `interface`. Use `interface` only when explicit `extends` is needed.
+- All files and folders use `kebab-case`. Exported component names use `PascalCase`.
+
 ## Building with EAS
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise.
 Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
-- Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+- Prefer recommended Expo modules over third-party libraries. Docs: https://docs.expo.dev/versions/latest/index.md
