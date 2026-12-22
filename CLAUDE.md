@@ -6,50 +6,39 @@ Text
 
 ```
 src/
-├── app/                          # Routes and layouts only (Expo Router) — thin files
+├── app/                          # Routes and layouts (Expo Router)
 │   ├── _layout.tsx               # Root layout
 │   ├── (auth)/
 │   │   ├── _layout.tsx
-│   │   ├── sign-in.tsx           # → features/auth/sign-in-screen.tsx
+│   │   ├── sign-in.tsx
 │   │   ├── sign-up.tsx
 │   │   ├── forgot-password.tsx
 │   │   ├── verify-email.tsx
 │   │   └── reset-password.tsx
 │   └── (tabs)/
 │       ├── _layout.tsx
-│       ├── index.tsx             # → features/dashboard/dashboard-screen.tsx
-│       ├── costs.tsx             # → features/costs/costs-screen.tsx
+│       ├── index.tsx             # Dashboard
+│       ├── costs.tsx
 │       ├── groups.tsx
-│       ├── contacts.tsx
-│       └── payments.tsx
+│       └── contacts.tsx
 │
-├── features/                     # Feature colocation
+├── components/                   # Reusable components organized by domain
 │   ├── auth/
-│   │   ├── components/
-│   │   ├── hooks/
-│   │   ├── types.ts
-│   │   └── sign-in-screen.tsx
 │   ├── dashboard/
 │   ├── costs/
 │   ├── groups/
 │   ├── contacts/
-│   ├── payments/
-│   └── profile/
-│
-├── components/                   # Global reusable UI components
 │   └── ui/                       # Base primitives (buttons, inputs, etc.)
 │
 ├── stores/                       # Zustand stores — client state only
-│   ├── auth-store.ts             # user session
-│   └── ui-store.ts               # global UI state (modals, loaders)
+│   └── auth-store.ts             # user session
 │
 ├── services/                     # API layer — one file per domain
 │   ├── client.ts                 # base HTTP instance + interceptors
 │   ├── auth.ts
 │   ├── contacts.ts
 │   ├── costs.ts
-│   ├── groups.ts
-│   └── users.ts
+│   └── groups.ts
 │
 ├── hooks/                        # Global reusable hooks
 ├── lib/                          # External library wrappers
@@ -60,43 +49,33 @@ src/
 
 ## Architecture
 
-### Golden rule: `app/` is routes only
+### Routes
 
-Every file inside `src/app/` becomes a navigable route. Route files must only import and render the screen component from the corresponding feature. All logic, components, and hooks live in `src/features/`.
+Route files in `src/app/` are the screens. They contain the screen code directly and import reusable components from `src/components/<domain>/` when needed. No re-export indirection.
 
-### Feature colocation
+### Components
 
-Each feature owns everything that belongs to it:
+`src/components/` holds reusable components organized by domain. Extract a component here when it's shared across screens or complex enough to live outside the route file.
 
-```
-features/costs/
-├── components/
-│   └── cost-card.tsx
-├── hooks/
-│   └── use-costs.ts        # TanStack Query for server data
-├── types.ts
-└── costs-screen.tsx
-```
-
-- **Single file** (`cost-card.tsx`): simple component with no satellites
-- **Own folder** (`cost-card/`): only when the component grows and needs subcomponents, tests, or its own types
+- **Single file** (`cost-card.tsx`): simple component
+- **Own folder** (`cost-card/`): when the component needs subcomponents or its own types
 
 ### State management
 
 | State | Tool | Where |
 |-------|------|-------|
-| Server data (API) | TanStack Query | `features/<name>/hooks/` |
+| Server data (API) | TanStack Query | `hooks/` inside the route file or `src/hooks/` |
 | Global client state | Zustand | `src/stores/` |
-| Auth tokens | expo-secure-store | lidos/escritos só em `services/client.ts` e `services/auth.ts` |
+| Auth tokens | expo-secure-store | only in `services/client.ts` and `services/auth.ts` |
 | Local UI state | `useState` / `useReducer` | inside the component |
 
 ### Services layer
 
-`src/services/` holds all backend calls, one file per domain. Features never call the API directly — they use TanStack Query hooks that internally consume the services.
+`src/services/` holds all backend calls, one file per domain. Screens never call the API directly — they use TanStack Query hooks that internally consume the services.
 
 ## Naming conventions
 
-- **Files and folders**: always `kebab-case` (`sign-in-screen.tsx`, `use-costs.ts`)
+- **Files and folders**: always `kebab-case` (`sign-in.tsx`, `use-costs.ts`)
 - **Components**: `PascalCase` for the exported component name
 - **Types**: `type` by default; `interface` only when explicit `extends` is needed
 - **Zustand stores**: `-store` suffix (`auth-store.ts`)

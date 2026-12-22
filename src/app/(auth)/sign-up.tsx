@@ -1,2 +1,9 @@
-import SignUpScreen from '@/features/auth/sign-up-screen'
-export default SignUpScreen
+import { Text, View } from 'react-native'
+
+export default function SignUpScreen() {
+  return (
+    <View className="flex-1 items-center justify-center">
+      <Text>Sign Up Screen</Text>
+    </View>
+  )
+}

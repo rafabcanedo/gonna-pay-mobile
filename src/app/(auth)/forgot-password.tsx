@@ -1,2 +1,9 @@
-import ForgotPasswordScreen from '@/features/auth/forgot-password-screen'
-export default ForgotPasswordScreen
+import { Text, View } from 'react-native'
+
+export default function ForgotPasswordScreen() {
+  return (
+    <View className="flex-1 items-center justify-center">
+      <Text>Forgot Password Screen</Text>
+    </View>
+  )
+}
