@@ -1,48 +1,49 @@
-import { Tabs } from 'expo-router'
-import { ChartNetwork, Coins, Dice5, Users } from 'lucide-react-native'
+import { NativeTabs } from 'expo-router/native-tabs'
+import { Platform } from 'react-native'
 import { useTheme } from '@/hooks/use-theme'
 
 export default function TabsLayout() {
   const { colors } = useTheme()
 
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textSecondary,
-        tabBarStyle: { backgroundColor: colors.background },
-        sceneStyle: { backgroundColor: colors.backgroundElement },
-      }}
+    <NativeTabs
+      tintColor={colors.primary}
+      iconColor={Platform.OS === 'android' ? { default: colors.textSecondary, selected: colors.primary } : undefined}
+      backgroundColor={Platform.OS === 'android' ? colors.background : undefined}
+      indicatorColor={`${colors.primary}26`}
+      rippleColor={`${colors.primary}33`}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Dashboard',
-          tabBarIcon: ({ color, size }) => <Dice5 color={color} size={size} />,
-        }}
-      />
-      <Tabs.Screen
-        name="costs"
-        options={{
-          title: 'Costs',
-          tabBarIcon: ({ color, size }) => <Coins color={color} size={size} />,
-        }}
-      />
-      <Tabs.Screen
-        name="groups"
-        options={{
-          title: 'Groups',
-          tabBarIcon: ({ color, size }) => <ChartNetwork color={color} size={size} />,
-        }}
-      />
-      <Tabs.Screen
-        name="contacts"
-        options={{
-          title: 'Contacts',
-          tabBarIcon: ({ color, size }) => <Users color={color} size={size} />,
-        }}
-      />
-    </Tabs>
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'rectangle.grid.3x2', selected: 'rectangle.grid.3x2.fill' }}
+          md="dashboard"
+        />
+        <NativeTabs.Trigger.Label>Dashboard</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="costs">
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'centsign.circle', selected: 'centsign.circle.fill' }}
+          md="monetization_on"
+        />
+        <NativeTabs.Trigger.Label>Costs</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="groups">
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'person.3', selected: 'person.3.fill' }}
+          md="groups"
+        />
+        <NativeTabs.Trigger.Label>Groups</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="contacts">
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'person.2', selected: 'person.2.fill' }}
+          md="people"
+        />
+        <NativeTabs.Trigger.Label>Contacts</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
   )
 }
