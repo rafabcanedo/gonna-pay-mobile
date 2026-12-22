@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  --primary: #a1ed6f;
+  --primary-hover: #90db5e;
+  --secondary: #a0ed6d;
+
   --font-display:
     Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
     Segoe UI Symbol, Noto Color Emoji;
