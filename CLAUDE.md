@@ -13,7 +13,8 @@ src/
 │   │   ├── sign-in.tsx           # → features/auth/sign-in-screen.tsx
 │   │   ├── sign-up.tsx
 │   │   ├── forgot-password.tsx
-│   │   └── verify-email.tsx
+│   │   ├── verify-email.tsx
+│   │   └── reset-password.tsx
 │   └── (tabs)/
 │       ├── _layout.tsx
 │       ├── index.tsx             # → features/dashboard/dashboard-screen.tsx
@@ -86,6 +87,7 @@ features/costs/
 |-------|------|-------|
 | Server data (API) | TanStack Query | `features/<name>/hooks/` |
 | Global client state | Zustand | `src/stores/` |
+| Auth tokens | expo-secure-store | lidos/escritos só em `services/client.ts` e `services/auth.ts` |
 | Local UI state | `useState` / `useReducer` | inside the component |
 
 ### Services layer
