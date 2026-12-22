@@ -1,15 +1,18 @@
 import { Tabs } from 'expo-router'
 import { ChartNetwork, Coins, Dice5, Users } from 'lucide-react-native'
+import { useTheme } from '@/hooks/use-theme'
 
 export default function TabsLayout() {
+  const { colors } = useTheme()
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#4f46e5',
-        tabBarInactiveTintColor: '#9ca3af',
-        tabBarStyle: { backgroundColor: '#fff' },
-        sceneStyle: { backgroundColor: '#f9fafb' },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarStyle: { backgroundColor: colors.background },
+        sceneStyle: { backgroundColor: colors.backgroundElement },
       }}
     >
       <Tabs.Screen

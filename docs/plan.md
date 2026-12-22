@@ -1,5 +1,17 @@
 # Plan — gonna-pay-mobile
 
+## Theme System
+
+Fonte de verdade: `src/constants/theme.ts` — objeto `Colors` com chaves `light` e `dark`.
+
+Tokens disponíveis: `text`, `background`, `backgroundElement`, `backgroundSelected`, `textSecondary`, `primary`, `primaryHover`, `secondary`.
+
+Hook: `useTheme()` em `src/hooks/use-theme.ts` → retorna `{ colors, scheme }`. Componentes nunca acessam `Colors` diretamente.
+
+Segue o tema do sistema operacional (sem toggle in-app).
+
+---
+
 ## Navigation (Expo Router)
 
 ```

@@ -14,13 +14,19 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    primary: '#a1ed6f',
+    primaryHover: '#90db5e',
+    secondary: '#a0ed6d',
   },
   dark: {
     text: '#ffffff',
-    background: '#000000',
+    background: '#0E0E0C',
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    primary: '#a1ed6f',
+    primaryHover: '#90db5e',
+    secondary: '#a0ed6d',
   },
 } as const;
 
