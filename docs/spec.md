@@ -14,8 +14,8 @@
 - Sign up → el backend envía email de verificación; el usuario no puede hacer login hasta verificar
 - Verify email → token llega por email como query param; se envía al backend via `POST /auth/verify-email`
 - Forgot password → email → link con token; `POST /auth/reset-password` con token + nueva password
-- Login → si exitoso, tokens se almacenan [PENDING: mecanismo de storage]; navega a `(tabs)/`
-- Logout → invalida refresh token en backend, limpia storage local, navega a `(auth)/`
+- Login → si exitoso, `access_token` e `refresh_token` são salvos no `expo-secure-store`; `user` vai pro Zustand; navega a `(tabs)/`
+- Logout → envia `refresh_token` no body para `POST /auth/logout` (backend invalida), limpa SecureStore e Zustand, navega a `(auth)/`
 
 ### Inputs / Outputs
 
@@ -27,7 +27,7 @@ POST /user (sign up)
 
 POST /auth/login
   body: { email: string, password: string }
-  200: tokens [PENDING] + user data
+  200: { message, user: UserResponse, access_token: string, refresh_token: string }
   401: credenciales inválidas
 
 POST /auth/verify-email
@@ -53,10 +53,13 @@ DELETE /auth/profile
   200: account deleted
 
 POST /auth/refresh
-  [PENDING: mecanismo]
+  body: { refresh_token: string }
+  200: { message, access_token: string, refresh_token: string }
+  401: refresh token inválido ou expirado
 
 POST /auth/logout
-  200: success
+  body: { refresh_token: string }
+  200: { message }
 ```
 
 ### Edge Cases

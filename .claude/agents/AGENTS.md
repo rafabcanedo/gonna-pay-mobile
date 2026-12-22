@@ -70,6 +70,17 @@ Never fetch API data directly inside a component. Always go through a TanStack Q
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise.
 Docs: https://docs.expo.dev/eas/index.md
 
+## Auth
+
+The app uses **SecureStore + Bearer token** (`expo-secure-store`). The backend supports both cookies (web) and Bearer header (mobile).
+
+- After login, store `access_token` and `refresh_token` via `expo-secure-store`. Never keep tokens in Zustand or component state.
+- Every authenticated request must send `Authorization: Bearer <access_token>` — this is handled centrally in `services/client.ts`.
+- On 401: read `refresh_token` from SecureStore, call `POST /auth/refresh` with `{ refresh_token }` in the body, save the new tokens, then retry the original request.
+- On 401 after retry fails: clear SecureStore and Zustand, redirect to `(auth)/sign-in`.
+- Logout: send `{ refresh_token }` in the body to `POST /auth/logout`, then clear SecureStore and Zustand.
+- The Zustand `auth-store` holds only `user: UserResponse | null` — never tokens.
+
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.

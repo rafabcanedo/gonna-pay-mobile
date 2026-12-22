@@ -279,7 +279,7 @@ type GroupFilters = {
 
 ```
 src/services/
-├── client.ts       # base HTTP instance + interceptor de auth [PENDING]
+├── client.ts       # base HTTP instance + interceptor Bearer (SecureStore) + retry em 401
 ├── auth.ts         # login, logout, refresh, getProfile, updateProfile, deleteProfile,
 │                   # createUser, verifyEmail, forgotPassword, resetPassword
 ├── contacts.ts     # getAll(filters), getById, create, update, delete, getFrequency
@@ -322,16 +322,27 @@ onSuccess: () => {
 
 ---
 
-## Auth [PENDING]
+## Auth
 
-Decisión pendiente: **cookies HTTP-only** vs **Authorization header + SecureStore**.
+Mecanismo definido: **SecureStore + Bearer token** (`expo-secure-store`).
 
-Afecta:
-- `services/client.ts` → cómo se envían los tokens en cada request
-- `auth-store.ts` → si guarda el token o solo el user
-- Interceptor de refresh → cómo se reintenta el request fallido
-- `POST /auth/refresh` → cómo se envía el refresh token
+O backend foi adaptado para servir tanto o cliente web (cookies) quanto o mobile (Bearer):
+- `POST /auth/login` → retorna `access_token` e `refresh_token` no body (além de setar cookies para web)
+- `POST /auth/refresh` → aceita `{ refresh_token }` no body (mobile) ou cookie (web); retorna novos tokens no body
+- `POST /auth/logout` → aceita `{ refresh_token }` no body (mobile) ou cookie (web)
+- Middleware do backend → aceita `Authorization: Bearer <token>` primeiro, cookie como fallback
 
-Opciones a debatir:
-- **A) Cookies** (como el backend web): usar `react-native-cookies` + `credentials: 'include'`
-- **B) SecureStore** (nativo mobile): guardar access + refresh token en `expo-secure-store`, enviar en `Authorization: Bearer <token>` header, interceptar 401 para refresh
+**Fluxo no mobile:**
+1. Login → salva `access_token` e `refresh_token` no `expo-secure-store`; `user` vai pro Zustand
+2. Cada request → `Authorization: Bearer <access_token>` via interceptor no `client.ts`
+3. Interceptor de 401 → chama `POST /auth/refresh` com `{ refresh_token }` → salva novos tokens → retry do request original
+4. Logout → envia `{ refresh_token }` para `POST /auth/logout`, limpa SecureStore e Zustand
+
+**`auth-store.ts`** guarda apenas `user: UserResponse | null` — tokens ficam exclusivamente no SecureStore, nunca em memória JS.
+
+**`services/client.ts`** — estrutura do interceptor:
+```typescript
+// lê access_token do SecureStore antes de cada request
+// em 401: lê refresh_token, chama /auth/refresh, salva novos tokens, retry
+// em 401 após retry falhar: limpa store, redireciona para (auth)/sign-in
+```

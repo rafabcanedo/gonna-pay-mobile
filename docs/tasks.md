@@ -6,7 +6,7 @@
 - [ ] 2. `src/types/index.ts` — todos los tipos TypeScript derivados del backend (ver plan.md)
 - [ ] 3. `src/lib/query-client.ts` — configuración de TanStack QueryClient (staleTime, refetchOnWindowFocus)
 - [ ] 4. `src/stores/auth-store.ts` — Zustand store con `user`, `isAuthenticated`, `setUser`, `clearUser`
-- [ ] 5. `src/services/client.ts` — base HTTP con interceptor de auth y refresh [BLOCKED: decisión auth pendiente]
+- [ ] 5. `src/services/client.ts` — base HTTP com interceptor Bearer (lê `access_token` do SecureStore), retry em 401 via `POST /auth/refresh` com `{ refresh_token }` no body
 - [ ] 6. `src/services/auth.ts` — login, logout, refresh, getProfile, updateProfile, deleteProfile, createUser, verifyEmail, forgotPassword, resetPassword
 - [ ] 7. `src/services/contacts.ts` — getAll, getById, create, update, delete, getFrequency
 - [ ] 8. `src/services/groups.ts` — getAll, getById, create, update, delete, addMember, removeMember
