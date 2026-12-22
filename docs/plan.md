@@ -1,5 +1,17 @@
 # Plan — gonna-pay-mobile
 
+## Theme System
+
+Fonte de verdade: `src/constants/theme.ts` — objeto `Colors` com chaves `light` e `dark`.
+
+Tokens disponíveis: `text`, `background`, `backgroundElement`, `backgroundSelected`, `textSecondary`, `primary`, `primaryHover`, `secondary`.
+
+Hook: `useTheme()` em `src/hooks/use-theme.ts` → retorna `{ colors, scheme }`. Componentes nunca acessam `Colors` diretamente.
+
+Segue o tema do sistema operacional (sem toggle in-app).
+
+---
+
 ## Navigation (Expo Router)
 
 ```
@@ -13,12 +25,14 @@ src/app/
 │   ├── forgot-password.tsx        # → features/auth/forgot-password-screen.tsx
 │   └── reset-password.tsx         # → features/auth/reset-password-screen.tsx
 └── (tabs)/
-    ├── _layout.tsx                # Tab bar: dashboard, costs, groups, contacts
+    ├── _layout.tsx                # NativeTabs (expo-router/native-tabs): dashboard, costs, groups, contacts
     ├── index.tsx                  # → features/dashboard/dashboard-screen.tsx
     ├── costs.tsx                  # → features/costs/costs-screen.tsx
     ├── groups.tsx                 # → features/groups/groups-screen.tsx
     └── contacts.tsx               # → features/contacts/contacts-screen.tsx
 ```
+
+Tab bar usa `NativeTabs` de `expo-router/native-tabs` — tab bar nativa (UITabBarController no iOS, BottomNavigationView no Android). Cores via `useTheme()`: `tintColor`, `iconColor`, `backgroundColor`. Ícones via `NativeTabs.Trigger.Icon` com lucide-react-native.
 
 Auth guard en `_layout.tsx` raíz: si no hay sesión → redirige a `(auth)/sign-in`.
 

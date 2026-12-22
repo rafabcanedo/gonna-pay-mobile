@@ -1,2 +1,9 @@
-import ContactsScreen from '@/features/contacts/contacts-screen'
-export default ContactsScreen
+import { Text, View } from 'react-native'
+
+export default function ContactsScreen() {
+  return (
+    <View className="flex-1 items-center justify-center">
+      <Text>Contacts Screen</Text>
+    </View>
+  )
+}
