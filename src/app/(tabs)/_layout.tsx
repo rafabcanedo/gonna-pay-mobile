@@ -10,8 +10,8 @@ export default function TabsLayout() {
       tintColor={colors.primary}
       iconColor={Platform.OS === 'android' ? { default: colors.textSecondary, selected: colors.primary } : undefined}
       backgroundColor={Platform.OS === 'android' ? colors.background : undefined}
-      indicatorColor={`${colors.primary}26`}
-      rippleColor={`${colors.primary}33`}
+      indicatorColor={Platform.OS === 'android' ? `${colors.primary}26` : undefined}
+      rippleColor={Platform.OS === 'android' ? `${colors.primary}33` : undefined}
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Icon

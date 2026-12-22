@@ -7,8 +7,14 @@
     "icon": "./assets/images/icon.png",
     "scheme": "gonnapaymobile",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#a1ed6f"
+    },
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.rafacanedo.gonna-pay-mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -28,9 +34,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#a1ed6f",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 280
         }
       ]
     ],
