@@ -1,0 +1,61 @@
+import type { TransactionCategory } from '@/types'
+
+export type MockCost = {
+  id: string
+  costName: string
+  category: TransactionCategory
+  totalValue: number
+  direction: 'in' | 'out'
+  createdAt: string
+}
+
+export const MOCK_COSTS: MockCost[] = [
+  {
+    id: '1',
+    costName: 'Pizza Night',
+    category: 'Dinner',
+    totalValue: 48.9,
+    direction: 'out',
+    createdAt: '2026-12-23T20:00:00Z',
+  },
+  {
+    id: '2',
+    costName: 'Concert Tickets',
+    category: 'Entertainment',
+    totalValue: 120.0,
+    direction: 'in',
+    createdAt: '2026-12-22T18:30:00Z',
+  },
+  {
+    id: '3',
+    costName: 'Lunch Meetup',
+    category: 'Lunch',
+    totalValue: 35.5,
+    direction: 'out',
+    createdAt: '2026-12-21T13:00:00Z',
+  },
+  {
+    id: '4',
+    costName: 'Flight Lisbon',
+    category: 'Travel',
+    totalValue: 310.0,
+    direction: 'out',
+    createdAt: '2026-12-20T09:15:00Z',
+  },
+  {
+    id: '5',
+    costName: 'Team Dinner',
+    category: 'Dinner',
+    totalValue: 95.0,
+    direction: 'in',
+    createdAt: '2026-12-19T21:00:00Z',
+  },
+  {
+    id: '6',
+    costName: 'Groceries Split',
+    category: 'Others',
+    totalValue: 62.4,
+    direction: 'out',
+    createdAt: '2026-12-18T17:45:00Z',
+  },
+]
