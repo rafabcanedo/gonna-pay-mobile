@@ -1,13 +1,9 @@
 import { View, Text, TouchableOpacity } from 'react-native'
-import { Bell } from 'lucide-react-native'
-import type { ReactNode } from 'react'
+import { Bell, Settings } from 'lucide-react-native'
+import { router } from 'expo-router'
+import type { ScreenHeaderProps } from '@/types'
 
-type Props = {
-  name: string
-  rightIcon?: ReactNode
-}
-
-export function ScreenHeader({ name, rightIcon }: Props) {
+export function ScreenHeader({ name, rightIcon }: ScreenHeaderProps) {
   const initials = name.trim().slice(0, 2).toUpperCase()
 
   return (
@@ -30,12 +26,21 @@ export function ScreenHeader({ name, rightIcon }: Props) {
       </View>
 
       {rightIcon ?? (
-        <TouchableOpacity
-          className="w-10 h-10 rounded-xl items-center justify-center"
-          style={{ backgroundColor: 'rgba(14, 14, 12, 0.1)' }}
-        >
-          <Bell size={20} color="#0E0E0C" />
-        </TouchableOpacity>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <TouchableOpacity
+            className="w-10 h-10 rounded-xl items-center justify-center"
+            style={{ backgroundColor: 'rgba(14, 14, 12, 0.1)' }}
+            onPress={() => router.push('/configs')}
+          >
+            <Settings size={20} color="#0E0E0C" />
+          </TouchableOpacity>
+          <TouchableOpacity
+            className="w-10 h-10 rounded-xl items-center justify-center"
+            style={{ backgroundColor: 'rgba(14, 14, 12, 0.1)' }}
+          >
+            <Bell size={20} color="#0E0E0C" />
+          </TouchableOpacity>
+        </View>
       )}
     </View>
   )

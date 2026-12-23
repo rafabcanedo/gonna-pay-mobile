@@ -8,7 +8,7 @@ Tokens disponíveis: `text`, `background`, `backgroundElement`, `backgroundSelec
 
 Hook: `useTheme()` em `src/hooks/use-theme.ts` → retorna `{ colors, scheme }`. Componentes nunca acessam `Colors` diretamente.
 
-Segue o tema do sistema operacional (sem toggle in-app).
+Preferência persistida via Zustand (`src/stores/theme-store.ts`) + `AsyncStorage`. Opções: `system` | `light` | `dark`. Default: `system`. Toggle disponível na tela `/configs`.
 
 ---
 
@@ -38,46 +38,30 @@ Auth guard en `_layout.tsx` raíz: si no hay sesión → redirige a `(auth)/sign
 
 ---
 
-## Feature Colocation
+## Architecture
+
+Route files em `src/app/` contêm o código da screen diretamente. Componentes reutilizáveis ficam em `src/components/<domain>/`. Não existe `src/features/`.
 
 ```
-src/features/
-├── auth/
-│   ├── components/
-│   ├── hooks/
-│   │   └── use-auth-mutations.ts
-│   ├── types.ts
-│   ├── sign-in-screen.tsx
-│   ├── sign-up-screen.tsx
-│   ├── verify-email-screen.tsx
-│   ├── forgot-password-screen.tsx
-│   └── reset-password-screen.tsx
-├── dashboard/
-│   ├── hooks/
-│   │   └── use-dashboard-query.ts
-│   └── dashboard-screen.tsx
-├── contacts/
-│   ├── components/
-│   ├── hooks/
-│   │   ├── use-contacts-query.ts
-│   │   └── use-contact-mutations.ts
-│   ├── types.ts
-│   └── contacts-screen.tsx
-├── groups/
-│   ├── components/
-│   ├── hooks/
-│   │   ├── use-groups-query.ts
-│   │   └── use-group-mutations.ts
-│   ├── types.ts
-│   └── groups-screen.tsx
-└── costs/
-    ├── components/
-    ├── hooks/
-    │   ├── use-costs-query.ts
-    │   └── use-cost-mutations.ts
-    ├── types.ts
-    └── costs-screen.tsx
+src/
+├── app/           # rotas (screens)
+├── components/    # componentes por domínio
+│   ├── auth/
+│   ├── dashboard/
+│   ├── costs/
+│   ├── groups/
+│   ├── contacts/
+│   └── ui/
+├── hooks/         # hooks globais e TanStack Query hooks
+├── stores/        # Zustand stores
+├── services/      # camada HTTP (um arquivo por domínio)
+├── types/         # tipos globais (src/types/index.ts)
+├── constants/     # constantes globais
+├── lib/           # wrappers de libs externas
+└── mock/          # dados mock para desenvolvimento
 ```
+
+Props de componente seguem o padrão `<ComponentName>Props` e ficam em `src/types/index.ts` quando compartilhadas, ou no próprio arquivo quando locais ao componente.
 
 ---
 

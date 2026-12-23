@@ -3,14 +3,15 @@ import { Stack } from 'expo-router'
 import * as SplashScreen from 'expo-splash-screen'
 import { useEffect } from 'react'
 import { useColorScheme } from 'react-native'
-
 import { useFonts } from '@/hooks/use-fonts'
+import { useThemeStore } from '@/stores/theme-store'
 import '../global.css'
 
 SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme()
+  const systemScheme = useColorScheme()
+  const mode = useThemeStore((s) => s.mode)
   const [fontsLoaded] = useFonts()
 
   useEffect(() => {
@@ -19,8 +20,10 @@ export default function RootLayout() {
 
   if (!fontsLoaded) return null
 
+  const scheme = mode === 'system' ? systemScheme : mode
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={scheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }} />
     </ThemeProvider>
   )

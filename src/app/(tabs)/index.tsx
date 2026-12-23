@@ -19,7 +19,7 @@ export default function DashboardScreen() {
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{
-            minHeight: screenHeight * 0.6,
+            minHeight: screenHeight * 0.45,
             backgroundColor: colors.primary,
             borderBottomLeftRadius: 32,
             borderBottomRightRadius: 32,
