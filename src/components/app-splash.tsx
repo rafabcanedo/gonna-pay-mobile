@@ -32,7 +32,7 @@ export function AppSplash() {
         'worklet'
         if (finished) runOnJS(setVisible)(false)
       })}
-      className="absolute inset-0 bg-[#0E0E0C] items-center justify-center z-[1000]"
+      className="absolute inset-0 bg-[#a1ed6f] items-center justify-center z-[1000]"
     >
       {logo}
     </Animated.View>
@@ -41,7 +41,7 @@ export function AppSplash() {
       onLayout={() => {
         SplashScreen.hideAsync().finally(() => setAnimate(true))
       }}
-      className="absolute inset-0 bg-[#0E0E0C] items-center justify-center z-[1000]"
+      className="absolute inset-0 bg-[#a1ed6f] items-center justify-center z-[1000]"
     >
       {logo}
     </View>
