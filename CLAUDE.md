@@ -44,6 +44,7 @@ src/
 ├── lib/                          # External library wrappers
 ├── types/                        # Global shared types
 ├── constants/
+├── mock/                         # Mock data for development (not connected to API)
 └── global.css
 ```
 
