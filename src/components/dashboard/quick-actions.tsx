@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity } from 'react-native'
-import { Plus, Receipt, Users, Handshake } from 'lucide-react-native'
+import { Banknote, Receipt, Users, Handshake } from 'lucide-react-native'
 import { useTheme } from '@/hooks/use-theme'
 import type { FC } from 'react'
 
@@ -11,7 +11,7 @@ type Action = {
 }
 
 const ACTIONS: Action[] = [
-  { label: 'Add', Icon: Plus },
+  { label: 'Add', Icon: Banknote },
   { label: 'Costs', Icon: Receipt },
   { label: 'Groups', Icon: Users },
   { label: 'Contacts', Icon: Handshake },
@@ -26,9 +26,9 @@ export function QuickActions() {
         <View key={label} className="items-center gap-2">
           <TouchableOpacity
             className="w-16 h-16 rounded-full items-center justify-center"
-            style={{ backgroundColor: colors.background }}
+            style={{ backgroundColor: colors.onPrimaryElement }}
           >
-            <Icon size={24} color={colors.text} />
+            <Icon size={24} color={colors.onPrimaryElementContent} />
           </TouchableOpacity>
           <Text className="text-xs font-medium" style={{ color: colors.onPrimary }}>
             {label}

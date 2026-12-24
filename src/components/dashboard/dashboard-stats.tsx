@@ -10,9 +10,9 @@ export function DashboardStats() {
       <View className="gap-3 mr-6">
         <TouchableOpacity
           className="w-14 h-14 rounded-2xl items-center justify-center"
-          style={{ backgroundColor: colors.background }}
+          style={{ backgroundColor: colors.onPrimaryElement }}
         >
-          <Plus size={28} color={colors.text} />
+          <Plus size={28} color={colors.onPrimaryElementContent} />
         </TouchableOpacity>
 
         <TouchableOpacity

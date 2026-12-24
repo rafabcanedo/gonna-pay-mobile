@@ -13,9 +13,9 @@ export function ScreenHeader({ name, rightIcon }: ScreenHeaderProps) {
       <View className="flex-row items-center gap-3">
         <View
           className="w-12 h-12 rounded-full items-center justify-center"
-          style={{ backgroundColor: colors.background }}
+          style={{ backgroundColor: colors.onPrimaryElement }}
         >
-          <Text className="font-semibold text-sm" style={{ color: colors.text }}>{initials}</Text>
+          <Text className="font-semibold text-sm" style={{ color: colors.onPrimaryElementContent }}>{initials}</Text>
         </View>
         <View>
           <Text className="font-bold text-lg" style={{ color: colors.onPrimary }}>
