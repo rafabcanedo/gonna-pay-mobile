@@ -2,7 +2,7 @@
 
 ## Foundation
 
-- [ ] 1. Crear estructura de carpetas: `src/features/`, `src/stores/`, `src/services/`, `src/types/`, `src/lib/`
+- [ ] 1. Crear estructura de carpetas: `src/stores/`, `src/services/`, `src/types/`, `src/lib/`
 - [ ] 2. `src/types/index.ts` — todos los tipos TypeScript derivados del backend (ver plan.md)
 - [ ] 3. `src/lib/query-client.ts` — configuración de TanStack QueryClient (staleTime, refetchOnWindowFocus)
 - [ ] 4. `src/stores/auth-store.ts` — Zustand store con `user`, `isAuthenticated`, `setUser`, `clearUser`
