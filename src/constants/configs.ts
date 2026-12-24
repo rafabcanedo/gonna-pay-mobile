@@ -1,7 +1,11 @@
+import { Sun, Moon, Monitor } from 'lucide-react-native'
+import type { FC } from 'react'
 import type { ThemeMode } from '@/types'
 
-export const THEME_OPTIONS: { label: string; value: ThemeMode }[] = [
-  { label: 'System', value: 'system' },
-  { label: 'Light', value: 'light' },
-  { label: 'Dark', value: 'dark' },
+type IconProps = { size?: number; color?: string }
+
+export const THEME_OPTIONS: { value: ThemeMode; Icon: FC<IconProps> }[] = [
+  { value: 'light', Icon: Sun },
+  { value: 'dark', Icon: Moon },
+  { value: 'system', Icon: Monitor },
 ]

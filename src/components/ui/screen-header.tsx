@@ -1,9 +1,11 @@
 import { View, Text, TouchableOpacity } from 'react-native'
 import { Bell, Settings } from 'lucide-react-native'
 import { router } from 'expo-router'
+import { useTheme } from '@/hooks/use-theme'
 import type { ScreenHeaderProps } from '@/types'
 
 export function ScreenHeader({ name, rightIcon }: ScreenHeaderProps) {
+  const { colors } = useTheme()
   const initials = name.trim().slice(0, 2).toUpperCase()
 
   return (
@@ -11,15 +13,15 @@ export function ScreenHeader({ name, rightIcon }: ScreenHeaderProps) {
       <View className="flex-row items-center gap-3">
         <View
           className="w-12 h-12 rounded-full items-center justify-center"
-          style={{ backgroundColor: '#0E0E0C' }}
+          style={{ backgroundColor: colors.background }}
         >
-          <Text className="text-white font-semibold text-sm">{initials}</Text>
+          <Text className="font-semibold text-sm" style={{ color: colors.text }}>{initials}</Text>
         </View>
         <View>
-          <Text className="font-bold text-lg" style={{ color: '#0E0E0C' }}>
+          <Text className="font-bold text-lg" style={{ color: colors.onPrimary }}>
             Hello, {name}
           </Text>
-          <Text className="text-sm" style={{ color: 'rgba(14, 14, 12, 0.6)' }}>
+          <Text className="text-sm" style={{ color: colors.onPrimaryMuted }}>
             Welcome back
           </Text>
         </View>
@@ -29,16 +31,16 @@ export function ScreenHeader({ name, rightIcon }: ScreenHeaderProps) {
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <TouchableOpacity
             className="w-10 h-10 rounded-xl items-center justify-center"
-            style={{ backgroundColor: 'rgba(14, 14, 12, 0.1)' }}
+            style={{ backgroundColor: colors.onPrimarySubtle }}
             onPress={() => router.push('/configs')}
           >
-            <Settings size={20} color="#0E0E0C" />
+            <Settings size={20} color={colors.onPrimary} />
           </TouchableOpacity>
           <TouchableOpacity
             className="w-10 h-10 rounded-xl items-center justify-center"
-            style={{ backgroundColor: 'rgba(14, 14, 12, 0.1)' }}
+            style={{ backgroundColor: colors.onPrimarySubtle }}
           >
-            <Bell size={20} color="#0E0E0C" />
+            <Bell size={20} color={colors.onPrimary} />
           </TouchableOpacity>
         </View>
       )}

@@ -25,20 +25,21 @@ export default function ConfigsScreen() {
         THEME
       </Text>
 
-      <View style={{ gap: 8 }}>
-        {THEME_OPTIONS.map(({ label, value }) => (
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        {THEME_OPTIONS.map(({ value, Icon }) => (
           <TouchableOpacity
             key={value}
             onPress={() => setMode(value)}
             style={{
-              padding: 16,
-              borderRadius: 12,
+              width: 60,
+              height: 60,
+              borderRadius: 16,
+              alignItems: 'center',
+              justifyContent: 'center',
               backgroundColor: mode === value ? colors.primary : colors.backgroundElement,
             }}
           >
-            <Text style={{ color: mode === value ? '#0E0E0C' : colors.text, fontWeight: '500' }}>
-              {label}
-            </Text>
+            <Icon size={24} color={mode === value ? '#0E0E0C' : colors.textSecondary} />
           </TouchableOpacity>
         ))}
       </View>

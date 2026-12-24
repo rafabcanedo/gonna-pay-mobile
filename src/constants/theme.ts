@@ -17,6 +17,9 @@ export const Colors = {
     primary: '#a1ed6f',
     primaryHover: '#90db5e',
     secondary: '#a0ed6d',
+    onPrimary: '#0E0E0C',
+    onPrimaryMuted: 'rgba(14,14,12,0.6)',
+    onPrimarySubtle: 'rgba(14,14,12,0.1)',
   },
   dark: {
     text: '#ffffff',
@@ -27,6 +30,9 @@ export const Colors = {
     primary: '#a1ed6f',
     primaryHover: '#90db5e',
     secondary: '#a0ed6d',
+    onPrimary: '#ffffff',
+    onPrimaryMuted: 'rgba(255,255,255,0.6)',
+    onPrimarySubtle: 'rgba(255,255,255,0.1)',
   },
 } as const;
 
