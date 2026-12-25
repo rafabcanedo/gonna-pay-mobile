@@ -20,9 +20,9 @@ export const MOCK_COSTS: MockCost[] = [
   },
   {
     id: '2',
-    costName: 'Event work and meet',
+    costName: 'Saas Built with A.I',
     category: 'Entertainment',
-    totalValue: 120.0,
+    totalValue: 6300.0,
     direction: 'in',
     createdAt: '2026-12-22T18:30:00Z',
   },
@@ -36,10 +36,10 @@ export const MOCK_COSTS: MockCost[] = [
   },
   {
     id: '3',
-    costName: 'Lunch meetup',
-    category: 'Lunch',
-    totalValue: 35.5,
-    direction: 'out',
+    costName: 'Event work and meet',
+    category: 'Entertainment',
+    totalValue: 120.5,
+    direction: 'in',
     createdAt: '2026-12-21T13:00:00Z',
   },
   {

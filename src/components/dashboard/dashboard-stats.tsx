@@ -1,6 +1,6 @@
-import { View, Text, TouchableOpacity } from 'react-native'
-import { Plus, QrCode } from 'lucide-react-native'
 import { useTheme } from '@/hooks/use-theme'
+import { Plus, QrCode } from 'lucide-react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 
 export function DashboardStats() {
   const { colors } = useTheme()
@@ -23,12 +23,12 @@ export function DashboardStats() {
         </TouchableOpacity>
       </View>
 
-      <View className="flex-1 items-center">
+      <View className="flex-1 items-end">
         <Text className="text-base mb-1" style={{ color: colors.onPrimaryMuted }}>
           This Month
         </Text>
         <Text className="font-bold" style={{ color: colors.onPrimary, fontSize: 40 }}>
-          $12,840
+          $14.283,80
         </Text>
       </View>
     </View>
