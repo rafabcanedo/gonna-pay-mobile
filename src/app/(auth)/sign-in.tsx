@@ -40,6 +40,10 @@ export default function SignInScreen() {
             placeholderTextColor={colors.textSecondary}
             keyboardType="email-address"
             autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="off"
+            textContentType="none"
+            importantForAutofill="no"
             className="h-14 rounded-2xl px-4 text-base border border-zinc-400 focus:border-primary"
             style={{ backgroundColor: colors.backgroundElement, color: colors.text }}
           />
@@ -50,9 +54,14 @@ export default function SignInScreen() {
             Password
           </Text>
           <TextInput
-            placeholder="••••••••"
+            placeholder="your password"
             placeholderTextColor={colors.textSecondary}
             secureTextEntry
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="off"
+            textContentType="oneTimeCode"
+            importantForAutofill="no"
             className="h-14 rounded-2xl px-4 text-base border border-zinc-400 focus:border-primary"
             style={{ backgroundColor: colors.backgroundElement, color: colors.text }}
           />
