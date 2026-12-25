@@ -9,3 +9,5 @@ export const THEME_OPTIONS: { value: ThemeMode; Icon: FC<IconProps> }[] = [
   { value: 'dark', Icon: Moon },
   { value: 'system', Icon: Monitor },
 ]
+
+export const COSTS_LIST_VISIBLE_LIMIT = 6

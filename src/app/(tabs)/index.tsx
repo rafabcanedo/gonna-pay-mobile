@@ -4,8 +4,8 @@ import { useTheme } from '@/hooks/use-theme'
 import { ScreenHeader } from '@/components/ui/screen-header'
 import { DashboardStats } from '@/components/dashboard/dashboard-stats'
 import { QuickActions } from '@/components/dashboard/quick-actions'
-import { RecentCostsList } from '@/components/dashboard/recent-costs-list'
-import { MOCK_COSTS } from '@/mock/dashboard'
+import { CostsList } from '@/components/dashboard/recent-costs-list'
+import { MOCK_TRANSACTIONS, MOCK_RECENT_COSTS } from '@/mock/dashboard'
 import { MOCK_USER_NAME } from '@/constants/mock'
 
 const { height: screenHeight } = Dimensions.get('window')
@@ -33,8 +33,9 @@ export default function DashboardScreen() {
           <QuickActions />
         </View>
 
-        <View style={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 48 }}>
-          <RecentCostsList costs={MOCK_COSTS} />
+        <View style={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 48, gap: 32 }}>
+          <CostsList title="Transactions" items={MOCK_TRANSACTIONS} />
+          <CostsList title="Recent Costs" items={MOCK_RECENT_COSTS} />
         </View>
       </ScrollView>
     </View>

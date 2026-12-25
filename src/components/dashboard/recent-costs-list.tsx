@@ -1,21 +1,30 @@
 import { View, Text } from 'react-native'
 import { useTheme } from '@/hooks/use-theme'
-import type { MockCost } from '@/mock/dashboard'
+import { COSTS_LIST_VISIBLE_LIMIT } from '@/constants/configs'
+import type { MockTransaction } from '@/mock/dashboard'
 
 type Props = {
-  costs: MockCost[]
+  title: string
+  items: MockTransaction[]
 }
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
 
-function CostItem({ item }: { item: MockCost }) {
+function contactsLabel(contacts?: string[]): string | null {
+  if (!contacts?.length) return null
+  if (contacts.length === 1) return contacts[0]
+  return `${contacts[0]} +${contacts.length - 1}`
+}
+
+function CostItem({ item }: { item: MockTransaction }) {
   const { colors } = useTheme()
   const initials = item.costName.trim().slice(0, 2).toUpperCase()
   const isIncoming = item.direction === 'in'
   const valueColor = isIncoming ? '#22c55e' : '#ef4444'
   const formattedValue = `${isIncoming ? '+' : '−'} $${item.totalValue.toFixed(2)}`
+  const contact = contactsLabel(item.contacts)
 
   return (
     <View
@@ -47,6 +56,11 @@ function CostItem({ item }: { item: MockCost }) {
           <Text className="text-xs" style={{ color: colors.textSecondary }}>
             {formatDate(item.createdAt)}
           </Text>
+          {contact && (
+            <Text className="text-xs" style={{ color: colors.textSecondary }}>
+              {contact}
+            </Text>
+          )}
         </View>
       </View>
 
@@ -57,17 +71,25 @@ function CostItem({ item }: { item: MockCost }) {
   )
 }
 
-export function RecentCostsList({ costs }: Props) {
+export function CostsList({ title, items }: Props) {
   const { colors } = useTheme()
+  const visible = items.slice(0, COSTS_LIST_VISIBLE_LIMIT)
 
   return (
     <View>
       <Text className="font-bold text-xl mb-2" style={{ color: colors.text }}>
-        Recent Costs
+        {title}
       </Text>
-      {costs.map((item) => (
+      {visible.map((item) => (
         <CostItem key={item.id} item={item} />
       ))}
+      {visible.length < items.length && (
+        <View style={{ alignItems: 'flex-end', marginTop: 8 }}>
+          <Text className="text-sm font-medium" style={{ color: colors.textSecondary }}>
+            See more
+          </Text>
+        </View>
+      )}
     </View>
   )
 }
