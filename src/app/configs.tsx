@@ -39,7 +39,7 @@ export default function ConfigsScreen() {
               backgroundColor: mode === value ? colors.primary : colors.backgroundElement,
             }}
           >
-            <Icon size={24} color={mode === value ? '#0E0E0C' : colors.textSecondary} />
+            <Icon size={24} color={mode === value ? colors.onPrimary : colors.textSecondary} />
           </TouchableOpacity>
         ))}
       </View>

@@ -7,3 +7,8 @@ export const ACTIONS: ActionProps[] = [
   { label: 'Groups', Icon: Users },
   { label: 'Contacts', Icon: Handshake },
 ]
+
+export const TRANSACTION_VALUE_COLORS = {
+  incoming: '#22c55e',
+  outgoing: '#ef4444',
+} as const

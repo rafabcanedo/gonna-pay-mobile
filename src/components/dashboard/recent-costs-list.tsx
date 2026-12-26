@@ -1,6 +1,7 @@
 import { View, Text } from 'react-native'
 import { useTheme } from '@/hooks/use-theme'
 import { COSTS_LIST_VISIBLE_LIMIT } from '@/constants/configs'
+import { TRANSACTION_VALUE_COLORS } from '@/constants'
 import type { MockTransaction } from '@/mock/dashboard'
 
 type Props = {
@@ -22,7 +23,7 @@ function CostItem({ item }: { item: MockTransaction }) {
   const { colors } = useTheme()
   const initials = item.costName.trim().slice(0, 2).toUpperCase()
   const isIncoming = item.direction === 'in'
-  const valueColor = isIncoming ? '#22c55e' : '#ef4444'
+  const valueColor = isIncoming ? TRANSACTION_VALUE_COLORS.incoming : TRANSACTION_VALUE_COLORS.outgoing
   const formattedValue = `${isIncoming ? '+' : '−'} $${item.totalValue.toFixed(2)}`
   const contact = contactsLabel(item.contacts)
 
