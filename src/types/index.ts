@@ -1,10 +1,17 @@
-import type { ReactNode } from 'react'
+import type { FC, ReactNode } from 'react';
 
 export type ThemeMode = 'light' | 'dark' | 'system'
+
+export type IconProps = { size?: number; color?: string }
 
 export type ScreenHeaderProps = {
   name: string
   rightIcon?: ReactNode
+}
+
+export type ActionProps = {
+  label: string
+  Icon: FC<IconProps>
 }
 
 export type ContactCategory = 'Family' | 'Friend' | 'Work'

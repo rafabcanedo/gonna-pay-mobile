@@ -1,21 +1,6 @@
-import { View, Text, TouchableOpacity } from 'react-native'
-import { Banknote, Receipt, Users, Handshake } from 'lucide-react-native'
+import { ACTIONS } from '@/constants'
 import { useTheme } from '@/hooks/use-theme'
-import type { FC } from 'react'
-
-type IconProps = { size?: number; color?: string }
-
-type Action = {
-  label: string
-  Icon: FC<IconProps>
-}
-
-const ACTIONS: Action[] = [
-  { label: 'Add', Icon: Banknote },
-  { label: 'Costs', Icon: Receipt },
-  { label: 'Groups', Icon: Users },
-  { label: 'Contacts', Icon: Handshake },
-]
+import { Text, TouchableOpacity, View } from 'react-native'
 
 export function QuickActions() {
   const { colors } = useTheme()
