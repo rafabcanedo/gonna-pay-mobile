@@ -1,4 +1,4 @@
-import type { FC, ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -11,7 +11,7 @@ export type ScreenHeaderProps = {
 
 export type ActionProps = {
   label: string
-  Icon: FC<IconProps>
+  Icon: (props: IconProps) => ReactElement | null
 }
 
 export type ContactCategory = 'Family' | 'Friend' | 'Work'

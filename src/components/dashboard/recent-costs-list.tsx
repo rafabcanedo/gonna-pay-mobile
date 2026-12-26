@@ -1,6 +1,6 @@
 import { View, Text } from 'react-native'
 import { useTheme } from '@/hooks/use-theme'
-import { COSTS_LIST_VISIBLE_LIMIT } from '@/constants/configs'
+import { COSTS_LIST_VISIBLE_LIMIT } from '@/constants'
 import { TRANSACTION_VALUE_COLORS } from '@/constants'
 import type { MockTransaction } from '@/mock/dashboard'
 

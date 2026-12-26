@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ArrowLeft } from 'lucide-react-native'
 import { useTheme } from '@/hooks/use-theme'
 import { useThemeStore } from '@/stores/theme-store'
-import { THEME_OPTIONS } from '@/constants/configs'
+import { THEME_OPTIONS } from '@/constants'
 
 export default function ConfigsScreen() {
   const { colors } = useTheme()
