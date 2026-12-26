@@ -1,18 +1,6 @@
-import type { TransactionCategory } from '@/types'
+import type { MockRecentCost, MockTransaction } from '@/types'
 
-export type MockTransaction = {
-  id: string
-  costName: string
-  category: TransactionCategory
-  totalValue: number
-  direction: 'in' | 'out'
-  createdAt: string
-  contacts?: string[]
-}
-
-export type MockRecentCost = Omit<MockTransaction, 'contacts'> & {
-  contacts: string[]
-}
+export const MOCK_USER_NAME = 'Canedo'
 
 export const MOCK_CONTACTS = ['Isa', 'Brenda', 'Diego', 'Artur', 'Rafa', 'Lady']
 

@@ -21,3 +21,17 @@ export type TransactionCategory = 'Dinner' | 'Lunch' | 'Entertainment' | 'Travel
 export type CostPeriod = 'month' | '7days'
 
 export type CostType = 'solo' | 'group'
+
+export type MockTransaction = {
+  id: string
+  costName: string
+  category: TransactionCategory
+  totalValue: number
+  direction: 'in' | 'out'
+  createdAt: string
+  contacts?: string[]
+}
+
+export type MockRecentCost = Omit<MockTransaction, 'contacts'> & {
+  contacts: string[]
+}
