@@ -1,6 +1,7 @@
 import { View, Text } from 'react-native'
 import { useTheme } from '@/hooks/use-theme'
 import { TRANSACTION_VALUE_COLORS } from '@/constants'
+import { CategoryBadge } from '@/components/ui/category-badge'
 import type { MockTransaction } from '@/types'
 
 function formatDate(iso: string) {
@@ -40,14 +41,7 @@ export function CostItem({ item }: { item: MockTransaction }) {
           {item.costName}
         </Text>
         <View className="flex-row items-center gap-2 mt-1">
-          <View
-            className="px-2 py-0.5 rounded-full"
-            style={{ backgroundColor: colors.backgroundElement }}
-          >
-            <Text className="text-xs" style={{ color: colors.textSecondary }}>
-              {item.category}
-            </Text>
-          </View>
+          <CategoryBadge category={item.category} />
           <Text className="text-xs" style={{ color: colors.textSecondary }}>
             {formatDate(item.createdAt)}
           </Text>

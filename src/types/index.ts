@@ -40,3 +40,7 @@ export type CostListProps = {
   title: string
   items: MockTransaction[]
 }
+
+export type CategoryBadgeProps = {
+  category: TransactionCategory | ContactCategory
+}
