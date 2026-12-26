@@ -35,3 +35,8 @@ export type MockTransaction = {
 export type MockRecentCost = Omit<MockTransaction, 'contacts'> & {
   contacts: string[]
 }
+
+export type CostListProps = {
+  title: string
+  items: MockTransaction[]
+}
