@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ArrowLeft } from 'lucide-react-native'
 import { useTheme } from '@/hooks/use-theme'
 import { useThemeStore } from '@/stores/theme-store'
-import { THEME_OPTIONS } from '@/constants/configs'
+import { THEME_OPTIONS } from '@/constants'
 
 export default function ConfigsScreen() {
   const { colors } = useTheme()
@@ -39,7 +39,7 @@ export default function ConfigsScreen() {
               backgroundColor: mode === value ? colors.primary : colors.backgroundElement,
             }}
           >
-            <Icon size={24} color={mode === value ? '#0E0E0C' : colors.textSecondary} />
+            <Icon size={24} color={mode === value ? colors.onPrimary : colors.textSecondary} />
           </TouchableOpacity>
         ))}
       </View>

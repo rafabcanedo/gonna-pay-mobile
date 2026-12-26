@@ -5,8 +5,7 @@ import { ScreenHeader } from '@/components/ui/screen-header'
 import { DashboardStats } from '@/components/dashboard/dashboard-stats'
 import { QuickActions } from '@/components/dashboard/quick-actions'
 import { CostsList } from '@/components/dashboard/recent-costs-list'
-import { MOCK_TRANSACTIONS, MOCK_RECENT_COSTS } from '@/mock/dashboard'
-import { MOCK_USER_NAME } from '@/constants/mock'
+import { MOCK_TRANSACTIONS, MOCK_RECENT_COSTS, MOCK_USER_NAME } from '@/mock'
 
 const { height: screenHeight } = Dimensions.get('window')
 
