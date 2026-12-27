@@ -15,6 +15,12 @@ export const THEME_OPTIONS: { value: ThemeMode; Icon: (props: IconProps) => Reac
   { value: 'system', Icon: Monitor },
 ]
 
+export const COMPONENT_SIZES = {
+  sm: { dimension: 40, iconSize: 20, radius: 12, px: 16, fontSize: 14 },
+  md: { dimension: 56, iconSize: 24, radius: 16, px: 24, fontSize: 16 },
+  lg: { dimension: 64, iconSize: 28, radius: 16, px: 32, fontSize: 18 },
+} as const
+
 export const COSTS_LIST_VISIBLE_LIMIT = 6
 
 export const TRANSACTION_VALUE_COLORS = {

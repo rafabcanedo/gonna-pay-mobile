@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
-import type { TextInputProps } from 'react-native';
+import type { TextInputProps, TouchableOpacityProps } from 'react-native';
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -49,4 +49,19 @@ export type CategoryBadgeProps = {
 export type InputProps = TextInputProps & {
   label?: string
   error?: string
+}
+
+export type ButtonProps = TouchableOpacityProps & {
+  variant?: 'primary' | 'outline' | 'ghost'
+  size?: 'md' | 'sm'
+  label: string
+  loading?: boolean
+}
+
+export type IconButtonProps = TouchableOpacityProps & {
+  Icon: (props: IconProps) => ReactElement | null
+  variant?: 'filled' | 'outline' | 'ghost'
+  size?: 'sm' | 'md' | 'lg'
+  shape?: 'rounded' | 'circle'
+  iconColor?: string
 }

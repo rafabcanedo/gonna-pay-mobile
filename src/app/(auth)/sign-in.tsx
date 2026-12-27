@@ -1,8 +1,9 @@
 import { Colors } from '@/constants/theme'
 import { router } from 'expo-router'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
 
 const colors = Colors.light
 
@@ -54,15 +55,11 @@ export default function SignInScreen() {
           importantForAutofill="no"
         />
 
-        <TouchableOpacity
-          className="h-14 rounded-2xl items-center justify-center mt-2"
-          style={{ backgroundColor: colors.primary }}
+        <Button
+          label="Login"
+          className="mt-2"
           onPress={() => router.replace('/(tabs)')}
-        >
-          <Text className="text-base font-semibold" style={{ color: colors.onPrimary }}>
-            Login
-          </Text>
-        </TouchableOpacity>
+        />
       </View>
     </ScrollView>
   )
