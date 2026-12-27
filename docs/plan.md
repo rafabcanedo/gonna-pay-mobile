@@ -19,17 +19,17 @@ src/app/
 ├── _layout.tsx                    # Root: ThemeProvider + QueryClientProvider + auth guard
 ├── (auth)/
 │   ├── _layout.tsx                # Stack navigator
-│   ├── sign-in.tsx                # → features/auth/sign-in-screen.tsx
-│   ├── sign-up.tsx                # → features/auth/sign-up-screen.tsx
-│   ├── verify-email.tsx           # → features/auth/verify-email-screen.tsx
-│   ├── forgot-password.tsx        # → features/auth/forgot-password-screen.tsx
-│   └── reset-password.tsx         # → features/auth/reset-password-screen.tsx
+│   ├── sign-in.tsx
+│   ├── sign-up.tsx
+│   ├── verify-email.tsx
+│   ├── forgot-password.tsx
+│   └── reset-password.tsx
 └── (tabs)/
     ├── _layout.tsx                # NativeTabs (expo-router/native-tabs): dashboard, costs, groups, contacts
-    ├── index.tsx                  # → features/dashboard/dashboard-screen.tsx
-    ├── costs.tsx                  # → features/costs/costs-screen.tsx
-    ├── groups.tsx                 # → features/groups/groups-screen.tsx
-    └── contacts.tsx               # → features/contacts/contacts-screen.tsx
+    ├── index.tsx                  # dashboard
+    ├── costs.tsx
+    ├── groups.tsx
+    └── contacts.tsx
 ```
 
 Tab bar usa `NativeTabs` de `expo-router/native-tabs` — tab bar nativa (UITabBarController no iOS, BottomNavigationView no Android). Cores via `useTheme()`: `tintColor`, `iconColor`, `backgroundColor`. Ícones via `NativeTabs.Trigger.Icon` com lucide-react-native.
@@ -286,7 +286,7 @@ src/services/
 └── costs.ts        # getAll(filters), getById, create, update, delete
 ```
 
-Ningún componente o screen importa servicios directamente — siempre a través de TanStack Query hooks en `features/<name>/hooks/`.
+Nenhum componente ou screen importa serviços diretamente — sempre através de TanStack Query hooks em `src/hooks/`.
 
 ---
 

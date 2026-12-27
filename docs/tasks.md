@@ -15,47 +15,47 @@
 
 ## Feature: Auth
 
-- [ ] 11. `src/app/(auth)/_layout.tsx` — stack navigator para las rutas de auth
-- [ ] 12. `sign-in-screen` — form email+password → `POST /auth/login` → guarda user en store → navega a `(tabs)/`
-- [ ] 13. `sign-up-screen` — form name+email+phone+password → `POST /user` → navega a verify-email
-- [ ] 14. `verify-email-screen` — lee token de URL param → `POST /auth/verify-email` → navega a sign-in
-- [ ] 15. `forgot-password-screen` — form email → `POST /auth/forgot-password` → muestra confirmación
-- [ ] 16. `reset-password-screen` — lee token de URL → form nueva password → `POST /auth/reset-password` → navega a sign-in
+- [ ] 11. `src/app/(auth)/_layout.tsx` — stack navigator para as rotas de auth
+- [ ] 12. `src/app/(auth)/sign-in.tsx` — form email+password → `POST /auth/login` → guarda user no store → navega a `(tabs)/`
+- [ ] 13. `src/app/(auth)/sign-up.tsx` — form name+email+phone+password → `POST /user` → navega a verify-email
+- [ ] 14. `src/app/(auth)/verify-email.tsx` — lê token de URL param → `POST /auth/verify-email` → navega a sign-in
+- [ ] 15. `src/app/(auth)/forgot-password.tsx` — form email → `POST /auth/forgot-password` → mostra confirmação
+- [ ] 16. `src/app/(auth)/reset-password.tsx` — lê token de URL → form nova password → `POST /auth/reset-password` → navega a sign-in
 
 ## Feature: Contacts
 
-- [ ] 17. `use-contacts-query.ts` — `GET /contacts` con filtros (page, limit, category, search)
-- [ ] 18. `use-contact-mutations.ts` — create, update, delete con invalidación de query
-- [ ] 19. `contacts-screen` — lista paginada con filtros category+search + botón crear
-- [ ] 20. create-contact form — name+email+phone+category → `POST /contact`
-- [ ] 21. edit-contact form — campos pre-llenados → `PATCH /contact/:id`
-- [ ] 22. delete contact — confirmación → `DELETE /contact/:id`
-- [ ] 23. contacts-frequency — `GET /contacts/frequency` → lista ordenada por sharedCosts
+- [ ] 17. `src/hooks/use-contacts.ts` — queries: `GET /contacts` com filtros (page, limit, category, search); `GET /contacts/frequency`
+- [ ] 18. `src/hooks/use-contacts.ts` — mutations: create, update, delete com invalidação da query contacts
+- [ ] 19. `src/app/(tabs)/contacts.tsx` — lista paginada com filtros category+search + botão criar
+- [ ] 20. `src/components/contacts/create-contact-form.tsx` — name+email+phone+category → `POST /contact`
+- [ ] 21. `src/components/contacts/edit-contact-form.tsx` — campos pré-preenchidos → `PATCH /contact/:id`
+- [ ] 22. delete contact — confirmação → `DELETE /contact/:id`
+- [ ] 23. `src/components/contacts/contacts-frequency.tsx` — `GET /contacts/frequency` → lista ordenada por sharedCosts
 
 ## Feature: Groups
 
-- [ ] 24. `use-groups-query.ts` — `GET /groups` con filtros + `GET /group/:id`
-- [ ] 25. `use-group-mutations.ts` — create, update, delete, addMember, removeMember con invalidación
-- [ ] 26. `groups-screen` — lista paginada con filtros category+search + botón crear
-- [ ] 27. `group-detail-screen` — info del grupo + lista de miembros + botones add/remove
-- [ ] 28. create-group form — name+category+memberIds opcionales → `POST /group`
-- [ ] 29. edit-group form — name+category → `PATCH /group/:id`
-- [ ] 30. add member — selección de contactos → `POST /group/:id/member/:contactId`
-- [ ] 31. remove member — confirmación → `DELETE /group/:id/member/:contactId`
-- [ ] 32. delete group — confirmación → `DELETE /group/:id`
+- [ ] 24. `src/hooks/use-groups.ts` — queries: `GET /groups` com filtros + `GET /group/:id`
+- [ ] 25. `src/hooks/use-groups.ts` — mutations: create, update, delete, addMember, removeMember com invalidação
+- [ ] 26. `src/app/(tabs)/groups.tsx` — lista paginada com filtros category+search + botão criar
+- [ ] 27. `src/components/groups/group-detail.tsx` — info do grupo + lista de membros + botões add/remove
+- [ ] 28. `src/components/groups/create-group-form.tsx` — name+category+memberIds opcionais → `POST /group`
+- [ ] 29. `src/components/groups/edit-group-form.tsx` — name+category → `PATCH /group/:id`
+- [ ] 30. add member — seleção de contatos → `POST /group/:id/member/:contactId`
+- [ ] 31. remove member — confirmação → `DELETE /group/:id/member/:contactId`
+- [ ] 32. delete group — confirmação → `DELETE /group/:id`
 
 ## Feature: Costs
 
-- [ ] 33. `use-costs-query.ts` — `GET /costs` con filtros + `GET /cost/:id`
-- [ ] 34. `use-cost-mutations.ts` — create, update, delete con invalidación
-- [ ] 35. `costs-screen` — lista paginada + stats strip (thisMonth, inSplits, solo) + botón crear
-- [ ] 36. cost-filters — drawer/modal con category, period, type, minValue, maxValue, groupId
-- [ ] 37. `cost-detail-screen` — info del costo + lista de splits con valor y porcentaje por persona
-- [ ] 38. create-cost form — costName+totalValue+category+groupId?+ownerPercentage? → `POST /cost`
-- [ ] 39. edit-cost form — campos pre-llenados → `PATCH /cost/:id`
-- [ ] 40. delete cost — confirmación → `DELETE /cost/:id`
+- [ ] 33. `src/hooks/use-costs.ts` — queries: `GET /costs` com filtros + `GET /cost/:id`
+- [ ] 34. `src/hooks/use-costs.ts` — mutations: create, update, delete com invalidação
+- [ ] 35. `src/app/(tabs)/costs.tsx` — lista paginada + stats strip (thisMonth, inSplits, solo) + botão criar
+- [ ] 36. `src/components/costs/cost-filters.tsx` — drawer/modal com category, period, type, minValue, maxValue, groupId
+- [ ] 37. `src/components/costs/cost-detail.tsx` — info do custo + lista de splits com valor e porcentagem por pessoa
+- [ ] 38. `src/components/costs/create-cost-form.tsx` — costName+totalValue+category+groupId?+ownerPercentage? → `POST /cost`
+- [ ] 39. `src/components/costs/edit-cost-form.tsx` — campos pré-preenchidos → `PATCH /cost/:id`
+- [ ] 40. delete cost — confirmação → `DELETE /cost/:id`
 
 ## Feature: Dashboard
 
-- [ ] 41. `use-dashboard-query.ts` — `GET /costs?page=1&limit=1`, extrae campo `stats`
-- [ ] 42. `dashboard-screen` — cards con thisMonth, inSplits, solo + breakdown por categoría (byCategory)
+- [ ] 41. `src/hooks/use-dashboard.ts` — `GET /costs?page=1&limit=1`, extrai campo `stats`
+- [ ] 42. `src/app/(tabs)/index.tsx` — cards com thisMonth, inSplits, solo + breakdown por categoria (byCategory)
