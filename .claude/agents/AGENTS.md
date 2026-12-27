@@ -26,31 +26,40 @@ Run lint and typecheck before declaring any task done.
 ## Navigation & Routing
 
 - Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there becomes a navigable route, `_layout.tsx` files define navigators.
-- Route files are thin: they only import and render the screen component from `src/features/`. Never put logic, hooks, or components inside `src/app/`.
+- Route files are screens: they contain the screen code directly. Import reusable components from `src/components/<domain>/` when needed. No re-export indirection.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
 ## Architecture
 
-### Feature colocation
-
-All code belonging to a feature lives inside `src/features/<name>/`. A feature folder looks like:
+All code is organized by domain across shared directories — there is no `src/features/` folder.
 
 ```
-features/costs/
-├── components/       # components used only by this feature
-├── hooks/            # TanStack Query hooks for this feature's server data
-├── types.ts          # types scoped to this feature
-└── costs-screen.tsx  # the actual screen rendered by the route file
+src/
+├── app/           # routes (screens) — route files contain screen code directly
+├── components/    # reusable components by domain
+│   ├── auth/
+│   ├── dashboard/
+│   ├── costs/
+│   ├── groups/
+│   ├── contacts/
+│   └── ui/        # base primitives (buttons, inputs, etc.)
+├── hooks/         # global hooks and TanStack Query hooks (use-<domain>.ts)
+├── stores/        # Zustand stores — one file per domain, -store suffix
+├── services/      # API layer — one file per domain
+├── types/         # global shared types (src/types/index.ts)
+├── constants/     # global constants
+├── lib/           # external library wrappers
+└── mock/          # mock data for development
 ```
 
-Use a single file for simple components. Create a subfolder only when the component needs its own subcomponents, tests, or separate types.
+Extract a component to `src/components/<domain>/` when it is shared across screens or complex enough to live outside the route file.
 
 ### State management
 
 Use the right tool for each kind of state:
 
-- **TanStack Query** — server data (fetching, caching, mutations). Hooks live in `features/<name>/hooks/`.
+- **TanStack Query** — server data (fetching, caching, mutations). Hooks live in `src/hooks/` with a `use-<domain>` prefix (`use-costs.ts`, `use-groups.ts`), or inline in the route file when used in a single place only.
 - **Zustand** — global client state (user session, global UI state). Stores live in `src/stores/`, one file per domain with a `-store` suffix.
 - **useState / useReducer** — local UI state that doesn't need to be shared.
 
@@ -58,7 +67,7 @@ Never fetch API data directly inside a component. Always go through a TanStack Q
 
 ### Services layer
 
-`src/services/` contains all API calls, one file per domain (`costs.ts`, `groups.ts`, etc.). `client.ts` holds the base HTTP instance and interceptors. Features consume services only through TanStack Query hooks — never import services directly in components or screens.
+`src/services/` contains all API calls, one file per domain (`costs.ts`, `groups.ts`, etc.). `client.ts` holds the base HTTP instance and interceptors. Screens consume services only through TanStack Query hooks — never import services directly in components or screens.
 
 ## TypeScript
 
