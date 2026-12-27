@@ -1,7 +1,8 @@
 import { Colors } from '@/constants/theme'
 import { router } from 'expo-router'
-import { Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { Input } from '@/components/ui/input'
 
 const colors = Colors.light
 
@@ -31,41 +32,27 @@ export default function SignInScreen() {
       </View>
 
       <View className="gap-4">
-        <View className="gap-2">
-          <Text className="text-sm font-medium" style={{ color: colors.text }}>
-            Email
-          </Text>
-          <TextInput
-            placeholder="your@email.com"
-            placeholderTextColor={colors.textSecondary}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="off"
-            textContentType="none"
-            importantForAutofill="no"
-            className="h-14 rounded-2xl px-4 text-base border border-zinc-400 focus:border-primary"
-            style={{ backgroundColor: colors.backgroundElement, color: colors.text }}
-          />
-        </View>
+        <Input
+          label="Email"
+          placeholder="your@email.com"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoComplete="off"
+          textContentType="none"
+          importantForAutofill="no"
+        />
 
-        <View className="gap-2">
-          <Text className="text-sm font-medium" style={{ color: colors.text }}>
-            Password
-          </Text>
-          <TextInput
-            placeholder="your password"
-            placeholderTextColor={colors.textSecondary}
-            secureTextEntry
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="off"
-            textContentType="oneTimeCode"
-            importantForAutofill="no"
-            className="h-14 rounded-2xl px-4 text-base border border-zinc-400 focus:border-primary"
-            style={{ backgroundColor: colors.backgroundElement, color: colors.text }}
-          />
-        </View>
+        <Input
+          label="Password"
+          placeholder="your password"
+          secureTextEntry
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoComplete="off"
+          textContentType="oneTimeCode"
+          importantForAutofill="no"
+        />
 
         <TouchableOpacity
           className="h-14 rounded-2xl items-center justify-center mt-2"

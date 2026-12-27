@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
+import type { TextInputProps } from 'react-native';
 
 export type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -43,4 +44,9 @@ export type CostListProps = {
 
 export type CategoryBadgeProps = {
   category: TransactionCategory | ContactCategory
+}
+
+export type InputProps = TextInputProps & {
+  label?: string
+  error?: string
 }
