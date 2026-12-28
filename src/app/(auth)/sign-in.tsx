@@ -1,6 +1,6 @@
 import { Colors } from '@/constants/theme'
 import { router } from 'expo-router'
-import { Image, ScrollView, Text, View } from 'react-native'
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TextInput } from '@/components/ui/text-input'
 import { Button } from '@/components/ui/button'
@@ -54,6 +54,15 @@ export default function SignInScreen() {
           textContentType="oneTimeCode"
           importantForAutofill="no"
         />
+
+        <TouchableOpacity
+          className="items-end"
+          onPress={() => router.push('/(auth)/forgot-password')}
+        >
+          <Text className="text-sm font-semibold" style={{ color: colors.primary }}>
+            Forgot password?
+          </Text>
+        </TouchableOpacity>
 
         <Button
           label="Login"
