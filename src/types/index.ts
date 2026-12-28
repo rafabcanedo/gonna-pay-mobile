@@ -46,9 +46,15 @@ export type CategoryBadgeProps = {
   category: TransactionCategory | ContactCategory
 }
 
-export type InputProps = TextInputProps & {
+export type InputFieldProps = TextInputProps & {
   label?: string
   error?: string
+}
+
+export type OtpInputProps = {
+  value: string
+  onChangeText: (value: string) => void
+  cellCount?: number
 }
 
 export type ButtonProps = TouchableOpacityProps & {

@@ -9,13 +9,10 @@ export function QuickActions() {
     <View className="flex-row justify-around mt-8">
       {ACTIONS.map(({ label, Icon }) => (
         <View key={label} className="items-center gap-2">
-          <TouchableOpacity
-            className="w-16 h-16 rounded-full items-center justify-center"
-            style={{ backgroundColor: colors.onPrimaryElement }}
-          >
+          <TouchableOpacity className="w-16 h-16 rounded-full items-center justify-center bg-on-primary-element dark:bg-on-primary-element-dark">
             <Icon size={24} color={colors.onPrimaryElementContent} />
           </TouchableOpacity>
-          <Text className="text-xs font-medium" style={{ color: colors.onPrimary }}>
+          <Text className="text-xs font-medium text-on-primary dark:text-on-primary-dark">
             {label}
           </Text>
         </View>

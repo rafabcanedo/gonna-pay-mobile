@@ -10,24 +10,18 @@ export function DashboardStats() {
   return (
     <View className="flex-row items-center mt-8">
       <View className="gap-3 mr-6">
-        <TouchableOpacity
-          className="w-14 h-14 rounded-2xl items-center justify-center"
-          style={{ backgroundColor: colors.onPrimaryElement }}
-        >
+        <TouchableOpacity className="w-14 h-14 rounded-2xl items-center justify-center bg-on-primary-element dark:bg-on-primary-element-dark">
           <Plus size={28} color={colors.onPrimaryElementContent} />
         </TouchableOpacity>
 
-        <TouchableOpacity
-          className="w-14 h-14 rounded-2xl items-center justify-center"
-          style={{ borderWidth: 2, borderColor: colors.onPrimary }}
-        >
+        <TouchableOpacity className="w-14 h-14 rounded-2xl items-center justify-center border-2 border-on-primary dark:border-on-primary-dark">
           <QrCode size={24} color={colors.onPrimary} />
         </TouchableOpacity>
       </View>
 
       <View className="flex-1 items-end">
         <View className="flex-row items-center gap-2 mb-1">
-          <Text className="text-base" style={{ color: colors.onPrimaryMuted }}>
+          <Text className="text-base text-on-primary-muted dark:text-on-primary-muted-dark">
             This Month
           </Text>
           <TouchableOpacity onPress={() => setIsVisible((v) => !v)}>
@@ -37,7 +31,7 @@ export function DashboardStats() {
             }
           </TouchableOpacity>
         </View>
-        <Text className="font-bold" style={{ color: colors.onPrimary, fontSize: 40 }}>
+        <Text className="font-bold text-on-primary dark:text-on-primary-dark" style={{ fontSize: 40 }}>
           {isVisible ? '$14.283,80' : '*****'}
         </Text>
       </View>

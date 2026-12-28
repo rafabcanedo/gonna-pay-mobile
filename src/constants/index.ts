@@ -23,6 +23,8 @@ export const COMPONENT_SIZES = {
 
 export const COSTS_LIST_VISIBLE_LIMIT = 6
 
+export const OTP_CELL_COUNT = 6
+
 export const TRANSACTION_VALUE_COLORS = {
   incoming: '#22c55e',
   outgoing: '#ef4444',

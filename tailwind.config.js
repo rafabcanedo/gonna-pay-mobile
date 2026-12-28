@@ -4,9 +4,32 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: 'var(--primary)',
-        'primary-hover': 'var(--primary-hover)',
-        secondary: 'var(--secondary)',
+        primary: '#a1ed6f',
+        'primary-hover': '#90db5e',
+        secondary: '#a0ed6d',
+
+        text: '#000000',
+        'text-dark': '#ffffff',
+        'text-secondary': '#60646C',
+        'text-secondary-dark': '#B0B4BA',
+
+        background: '#ffffff',
+        'background-dark': '#0E0E0C',
+        'background-element': '#F0F0F3',
+        'background-element-dark': '#212225',
+        'background-selected': '#E0E1E6',
+        'background-selected-dark': '#2E3135',
+
+        'on-primary': '#0E0E0C',
+        'on-primary-dark': '#444444',
+        'on-primary-muted': 'rgba(14,14,12,0.6)',
+        'on-primary-muted-dark': 'rgba(68,68,68,0.6)',
+        'on-primary-subtle': 'rgba(14,14,12,0.1)',
+        'on-primary-subtle-dark': 'rgba(68,68,68,0.1)',
+        'on-primary-element': '#ffffff',
+        'on-primary-element-dark': 'rgba(0,0,0,0.35)',
+        'on-primary-element-content': '#0E0E0C',
+        'on-primary-element-content-dark': '#ffffff',
       },
       fontFamily: {
         'poppins': ['Poppins_400Regular'],
