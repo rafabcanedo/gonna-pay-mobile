@@ -1,8 +1,8 @@
-import { View, Text, TextInput } from 'react-native'
+import { View, Text, TextInput as RNTextInput } from 'react-native'
 import { useTheme } from '@/hooks/use-theme'
-import type { InputProps } from '@/types'
+import type { InputFieldProps } from '@/types'
 
-export function Input({ label, error, ...rest }: InputProps) {
+export function TextInput({ label, error, style, ...rest }: InputFieldProps) {
   const { colors } = useTheme()
 
   return (
@@ -13,10 +13,13 @@ export function Input({ label, error, ...rest }: InputProps) {
         </Text>
       )}
 
-      <TextInput
+      <RNTextInput
         placeholderTextColor={colors.textSecondary}
-        className="h-14 rounded-2xl px-4 text-base border border-zinc-400"
-        style={{ backgroundColor: colors.backgroundElement, color: colors.text }}
+        className="h-14 rounded-2xl px-4 text-base border focus:border-primary"
+        style={[
+          { backgroundColor: colors.backgroundElement, color: colors.text, borderColor: colors.backgroundSelected },
+          style,
+        ]}
         {...rest}
       />
 
