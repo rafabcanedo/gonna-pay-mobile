@@ -29,7 +29,7 @@ export function OtpInput({ value, onChangeText, cellCount = 6 }: OtpInputProps) 
             borderColor: isFocused ? colors.primary : colors.backgroundSelected,
           }}
         >
-          <Text className="text-xl font-semibold text-center" style={{ color: colors.text }}>
+          <Text className="text-xl font-semibold text-center text-text dark:text-text-dark">
             {symbol || (isFocused ? <Cursor /> : null)}
           </Text>
         </View>

@@ -59,7 +59,7 @@ export default function SignInScreen() {
           className="items-end"
           onPress={() => router.push('/(auth)/forgot-password')}
         >
-          <Text className="text-sm font-semibold" style={{ color: colors.primary }}>
+          <Text className="text-sm font-semibold text-primary">
             Forgot password?
           </Text>
         </TouchableOpacity>

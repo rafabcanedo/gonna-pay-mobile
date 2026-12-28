@@ -12,16 +12,16 @@ export default function ConfigsScreen() {
   const { mode, setMode } = useThemeStore()
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background, paddingTop: insets.top + 16, paddingHorizontal: 24 }}>
+    <View className="flex-1 bg-background dark:bg-background-dark" style={{ paddingTop: insets.top + 16, paddingHorizontal: 24 }}>
       <TouchableOpacity onPress={() => router.back()}>
         <ArrowLeft size={24} color={colors.text} />
       </TouchableOpacity>
 
-      <Text style={{ color: colors.text, fontSize: 24, fontWeight: 'bold', marginTop: 24 }}>
+      <Text className="text-2xl font-bold mt-6 text-text dark:text-text-dark">
         Configs
       </Text>
 
-      <Text style={{ color: colors.textSecondary, marginTop: 32, marginBottom: 12, fontSize: 13 }}>
+      <Text className="text-text-secondary dark:text-text-secondary-dark mb-3" style={{ marginTop: 32, fontSize: 13 }}>
         THEME
       </Text>
 
