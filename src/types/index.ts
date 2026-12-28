@@ -51,6 +51,12 @@ export type InputFieldProps = TextInputProps & {
   error?: string
 }
 
+export type OtpInputProps = {
+  value: string
+  onChangeText: (value: string) => void
+  cellCount?: number
+}
+
 export type ButtonProps = TouchableOpacityProps & {
   variant?: 'primary' | 'outline' | 'ghost'
   size?: 'md' | 'sm'
