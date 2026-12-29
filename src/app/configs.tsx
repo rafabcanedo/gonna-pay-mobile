@@ -1,16 +1,16 @@
-import { View, Text, TouchableOpacity, Switch, ScrollView } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { ArrowLeft, UserRound, ChevronRight, Bell, Globe, CircleHelp, MessagesSquare } from 'lucide-react-native'
-import { router } from 'expo-router'
-import { useState } from 'react'
-import { useTheme } from '@/hooks/use-theme'
-import { useThemeStore } from '@/stores/theme-store'
 import { Button } from '@/components/ui/button'
-import { SectionTitle } from '@/components/ui/section-title'
 import { Divider } from '@/components/ui/divider'
+import { SectionTitle } from '@/components/ui/section-title'
 import { SettingsRow } from '@/components/ui/settings-row'
 import { THEME_OPTIONS } from '@/constants'
+import { useTheme } from '@/hooks/use-theme'
+import { useThemeStore } from '@/stores/theme-store'
 import { showLanguagePicker } from '@/utils'
+import { router } from 'expo-router'
+import { ArrowLeft, Bell, ChevronRight, CircleHelp, Globe, MessagesSquare, UserRound } from 'lucide-react-native'
+import { useState } from 'react'
+import { ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 export default function ConfigsScreen() {
   const { colors } = useTheme()
@@ -32,13 +32,13 @@ export default function ConfigsScreen() {
       </TouchableOpacity>
 
       <Text className="text-2xl font-bold mt-6 text-text dark:text-text-dark">
-        Configs
+        Configuration
       </Text>
 
       <SectionTitle title="PROFILE" />
       <View className="bg-background-element dark:bg-background-element-dark rounded-2xl overflow-hidden">
         <SettingsRow
-          Icon={<UserRound size={18} color={colors.text} />}
+          Icon={<UserRound size={18} color={colors.textSecondary} />}
           label="Rafael Canedo"
           sublabel="rafacanedocontato@gmail.com"
           right={<ChevronRight size={18} color={colors.textSecondary} />}
@@ -48,7 +48,7 @@ export default function ConfigsScreen() {
       <SectionTitle title="PREFERENCES" />
       <View className="bg-background-element dark:bg-background-element-dark rounded-2xl overflow-hidden">
         <SettingsRow
-          Icon={<Bell size={18} color={colors.text} />}
+          Icon={<Bell size={18} color={colors.textSecondary} />}
           label="Notifications"
           right={
             <Switch
@@ -61,13 +61,13 @@ export default function ConfigsScreen() {
         />
         <Divider />
         <SettingsRow
-          Icon={<Globe size={18} color={colors.text} />}
+          Icon={<Globe size={18} color={colors.textSecondary} />}
           label="Language"
           onPress={showLanguagePicker}
           right={
             <View className="flex-row items-center gap-1">
               <Text className="text-text-secondary dark:text-text-secondary-dark" style={{ fontSize: 15 }}>
-                Português
+                English
               </Text>
               <ChevronRight size={18} color={colors.textSecondary} />
             </View>
@@ -76,7 +76,7 @@ export default function ConfigsScreen() {
       </View>
 
       <SectionTitle title="THEME" />
-      <View style={{ flexDirection: 'row', gap: 8 }}>
+      <View className="flex-row gap-2">
         {THEME_OPTIONS.map(({ value, Icon }) => (
           <TouchableOpacity
             key={value}
@@ -98,13 +98,13 @@ export default function ConfigsScreen() {
       <SectionTitle title="SUPPORT" />
       <View className="bg-background-element dark:bg-background-element-dark rounded-2xl overflow-hidden">
         <SettingsRow
-          Icon={<CircleHelp size={18} color={colors.text} />}
+          Icon={<CircleHelp size={18} color={colors.textSecondary} />}
           label="Questions & Answers"
           right={<ChevronRight size={18} color={colors.textSecondary} />}
         />
         <Divider />
         <SettingsRow
-          Icon={<MessagesSquare size={18} color={colors.text} />}
+          Icon={<MessagesSquare size={18} color={colors.textSecondary} />}
           label="Discord"
           right={<ChevronRight size={18} color={colors.textSecondary} />}
         />
@@ -113,7 +113,7 @@ export default function ConfigsScreen() {
       <Button
         variant="warning"
         label="Sign Out"
-        onPress={() => {}}
+        onPress={() => { }}
         style={{ marginTop: 32 }}
       />
     </ScrollView>
