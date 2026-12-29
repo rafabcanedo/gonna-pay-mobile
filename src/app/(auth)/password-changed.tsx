@@ -1,9 +1,9 @@
+import { Button } from '@/components/ui/button'
 import { Colors } from '@/constants/theme'
 import { router } from 'expo-router'
+import { CircleCheckBig } from 'lucide-react-native'
 import { Text, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { CircleCheckBig } from 'lucide-react-native'
-import { Button } from '@/components/ui/button'
 
 const colors = Colors.light
 
@@ -25,7 +25,7 @@ export default function PasswordChangedScreen() {
           className="w-16 h-16 rounded-2xl items-center justify-center mb-6"
           style={{ backgroundColor: colors.backgroundElement }}
         >
-          <CircleCheckBig size={28} color={colors.primary} />
+          <CircleCheckBig size={55} color={colors.primary} />
         </View>
         <Text className="text-2xl font-bold mb-2" style={{ color: colors.text }}>
           Password Changed

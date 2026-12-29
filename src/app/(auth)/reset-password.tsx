@@ -1,11 +1,11 @@
+import { Button } from '@/components/ui/button'
+import { TextInput } from '@/components/ui/text-input'
 import { Colors } from '@/constants/theme'
 import { router } from 'expo-router'
+import { KeyRound } from 'lucide-react-native'
 import { useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { KeyRound } from 'lucide-react-native'
-import { TextInput } from '@/components/ui/text-input'
-import { Button } from '@/components/ui/button'
 
 const colors = Colors.light
 
@@ -40,7 +40,7 @@ export default function ResetPasswordScreen() {
           className="w-16 h-16 rounded-2xl items-center justify-center mb-6"
           style={{ backgroundColor: colors.backgroundElement }}
         >
-          <KeyRound size={28} color={colors.primary} />
+          <KeyRound size={35} color={colors.primary} />
         </View>
         <Text className="text-2xl font-bold mb-2" style={{ color: colors.text }}>
           New Password
