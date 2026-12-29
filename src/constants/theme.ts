@@ -22,6 +22,7 @@ export const Colors = {
     onPrimarySubtle: 'rgba(14,14,12,0.1)',
     onPrimaryElement: '#ffffff',
     onPrimaryElementContent: '#0E0E0C',
+    danger: '#f87171',
   },
   dark: {
     text: '#ffffff',
@@ -37,6 +38,7 @@ export const Colors = {
     onPrimarySubtle: 'rgba(68,68,68,0.1)',
     onPrimaryElement: 'rgba(0,0,0,0.35)',
     onPrimaryElementContent: '#ffffff',
+    danger: '#f87171',
   },
 } as const;
 

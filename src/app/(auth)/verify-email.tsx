@@ -1,12 +1,12 @@
+import { Button } from '@/components/ui/button'
+import { OtpInput } from '@/components/ui/otp-input'
+import { OTP_CELL_COUNT } from '@/constants'
 import { Colors } from '@/constants/theme'
 import { router, useLocalSearchParams } from 'expo-router'
+import { ShieldCheck } from 'lucide-react-native'
 import { useState } from 'react'
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { ShieldCheck } from 'lucide-react-native'
-import { OtpInput } from '@/components/ui/otp-input'
-import { Button } from '@/components/ui/button'
-import { OTP_CELL_COUNT } from '@/constants'
 
 const colors = Colors.light
 
@@ -31,7 +31,7 @@ export default function VerifyEmailScreen() {
           className="w-16 h-16 rounded-2xl items-center justify-center mb-6"
           style={{ backgroundColor: colors.backgroundElement }}
         >
-          <ShieldCheck size={28} color={colors.primary} />
+          <ShieldCheck size={35} color={colors.primary} />
         </View>
         <Text className="text-2xl font-bold mb-2" style={{ color: colors.text }}>
           Verify Email
@@ -57,7 +57,7 @@ export default function VerifyEmailScreen() {
       <View className="items-center mt-8">
         <TouchableOpacity>
           <Text className="text-sm" style={{ color: colors.textSecondary }}>
-            Didn't receive a code?{' '}
+            {"Didn't receive a code?"}{' '}
             <Text className="font-semibold" style={{ color: colors.primary }}>
               Resend
             </Text>

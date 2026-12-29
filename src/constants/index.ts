@@ -1,6 +1,9 @@
 import type { ActionProps, IconProps, ThemeMode } from '@/types'
 import type { ReactElement } from 'react'
 import { Banknote, Handshake, Receipt, Users, Sun, Moon, Monitor } from 'lucide-react-native'
+import { Colors } from './theme'
+
+type ThemeColors = typeof Colors.light
 
 export const ACTIONS: ActionProps[] = [
   { label: 'Add', Icon: Banknote },
@@ -29,3 +32,22 @@ export const TRANSACTION_VALUE_COLORS = {
   incoming: '#22c55e',
   outgoing: '#ef4444',
 } as const
+
+export const BUTTON_VARIANT_STYLES = {
+  primary: (colors: ThemeColors) => ({
+    bg: { backgroundColor: colors.primary },
+    textColor: colors.onPrimary,
+  }),
+  outline: (colors: ThemeColors) => ({
+    bg: { borderWidth: 1.5, borderColor: colors.primary },
+    textColor: colors.primary,
+  }),
+  ghost: (colors: ThemeColors) => ({
+    bg: {} as Record<string, never>,
+    textColor: colors.text,
+  }),
+  warning: (colors: ThemeColors) => ({
+    bg: { borderWidth: 1.5, borderColor: colors.danger },
+    textColor: colors.danger,
+  }),
+}
