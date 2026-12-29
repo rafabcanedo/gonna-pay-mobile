@@ -58,10 +58,22 @@ export type OtpInputProps = {
 }
 
 export type ButtonProps = TouchableOpacityProps & {
-  variant?: 'primary' | 'outline' | 'ghost'
+  variant?: 'primary' | 'outline' | 'ghost' | 'warning'
   size?: 'md' | 'sm'
   label: string
   loading?: boolean
+}
+
+export type SectionTitleProps = {
+  title: string
+}
+
+export type SettingsRowProps = {
+  Icon: ReactNode
+  label: string
+  sublabel?: string
+  right?: ReactNode
+  onPress?: () => void
 }
 
 export type IconButtonProps = TouchableOpacityProps & {

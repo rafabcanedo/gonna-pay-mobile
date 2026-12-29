@@ -1,23 +1,12 @@
 import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
 import { useTheme } from '@/hooks/use-theme'
-import { COMPONENT_SIZES } from '@/constants'
+import { COMPONENT_SIZES, BUTTON_VARIANT_STYLES } from '@/constants'
 import type { ButtonProps } from '@/types'
 
 export function Button({ variant = 'primary', size = 'md', label, loading, disabled, className, style, ...rest }: ButtonProps) {
   const { colors } = useTheme()
   const { dimension: height, px, fontSize } = COMPONENT_SIZES[size]
-
-  const bg = {
-    primary: { backgroundColor: colors.primary },
-    outline: { borderWidth: 1.5, borderColor: colors.primary },
-    ghost: {},
-  }[variant]
-
-  const textColor = {
-    primary: colors.onPrimary,
-    outline: colors.primary,
-    ghost: colors.text,
-  }[variant]
+  const { bg, textColor } = BUTTON_VARIANT_STYLES[variant](colors)
 
   return (
     <TouchableOpacity

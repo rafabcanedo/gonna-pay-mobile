@@ -30,6 +30,7 @@ module.exports = {
         'on-primary-element-dark': 'rgba(0,0,0,0.35)',
         'on-primary-element-content': '#0E0E0C',
         'on-primary-element-content-dark': '#ffffff',
+        danger: '#f87171',
       },
       fontFamily: {
         'poppins': ['Poppins_400Regular'],
