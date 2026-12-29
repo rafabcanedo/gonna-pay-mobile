@@ -57,7 +57,7 @@ export default function VerifyEmailScreen() {
       <View className="items-center mt-8">
         <TouchableOpacity>
           <Text className="text-sm" style={{ color: colors.textSecondary }}>
-            Didn't receive a code?{' '}
+            {"Didn't receive a code?"}{' '}
             <Text className="font-semibold" style={{ color: colors.primary }}>
               Resend
             </Text>
