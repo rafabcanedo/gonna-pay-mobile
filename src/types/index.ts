@@ -83,3 +83,8 @@ export type IconButtonProps = TouchableOpacityProps & {
   shape?: 'rounded' | 'circle'
   iconColor?: string
 }
+
+export type HeaderProps = {
+  title: string
+  onBack?: () => void
+}

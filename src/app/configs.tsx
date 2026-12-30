@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Divider } from '@/components/ui/divider'
+import { Header } from '@/components/ui/header'
 import { SectionTitle } from '@/components/ui/section-title'
 import { SettingsRow } from '@/components/ui/settings-row'
 import { THEME_OPTIONS } from '@/constants'
@@ -7,7 +8,7 @@ import { useTheme } from '@/hooks/use-theme'
 import { useThemeStore } from '@/stores/theme-store'
 import { showLanguagePicker } from '@/utils'
 import { router } from 'expo-router'
-import { ArrowLeft, Bell, ChevronRight, CircleHelp, Globe, MessagesSquare, UserRound } from 'lucide-react-native'
+import { Bell, ChevronRight, CircleHelp, Globe, MessagesSquare, UserRound } from 'lucide-react-native'
 import { useState } from 'react'
 import { ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -27,13 +28,7 @@ export default function ConfigsScreen() {
         paddingBottom: insets.bottom + 48,
       }}
     >
-      <TouchableOpacity onPress={() => router.back()}>
-        <ArrowLeft size={24} color={colors.text} />
-      </TouchableOpacity>
-
-      <Text className="text-2xl font-bold mt-6 text-text dark:text-text-dark">
-        Configuration
-      </Text>
+      <Header title="Configuration" />
 
       <SectionTitle title="PROFILE" />
       <View className="bg-background-element dark:bg-background-element-dark rounded-2xl overflow-hidden">

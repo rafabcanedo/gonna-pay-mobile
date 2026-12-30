@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { ArrowLeft, UserRound } from 'lucide-react-native'
-import { router } from 'expo-router'
+import { UserRound } from 'lucide-react-native'
 import { useTheme } from '@/hooks/use-theme'
-import { TextInput } from '@/components/ui/text-input'
 import { Button } from '@/components/ui/button'
+import { Header } from '@/components/ui/header'
+import { TextInput } from '@/components/ui/text-input'
 
 export default function ProfileScreen() {
   const { colors } = useTheme()
@@ -35,13 +35,7 @@ export default function ProfileScreen() {
         paddingBottom: insets.bottom + 48,
       }}
     >
-      <TouchableOpacity onPress={() => router.back()}>
-        <ArrowLeft size={24} color={colors.text} />
-      </TouchableOpacity>
-
-      <Text className="text-2xl font-bold mt-6 text-text dark:text-text-dark">
-        Profile
-      </Text>
+      <Header title="Profile" />
 
       <View className="items-center mt-8 mb-8">
         <View className="w-20 h-20 rounded-full items-center justify-center bg-background-element dark:bg-background-element-dark">
