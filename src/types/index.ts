@@ -88,3 +88,36 @@ export type HeaderProps = {
   title: string
   onBack?: () => void
 }
+
+export type MockCost = {
+  id: string
+  costName: string
+  category: TransactionCategory
+  totalValue: number
+  ownerPercentage: number
+  ownerValue: number
+  groupId?: string
+  groupName?: string
+  splitCount: number
+  createdAt: string
+}
+
+export type MockCostStats = {
+  thisMonth: number
+  inSplits: number
+  solo: number
+}
+
+export type CostFilterValue = 'all' | 'solo' | 'group'
+
+export type CostFilterTabsProps = {
+  selected: CostFilterValue
+  onChange: (value: CostFilterValue) => void
+}
+
+export type CostStatsProps = MockCostStats
+
+export type StatCardProps = {
+  label: string
+  value: number
+}

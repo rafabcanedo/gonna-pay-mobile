@@ -1,4 +1,4 @@
-import type { MockRecentCost, MockTransaction } from '@/types'
+import type { MockCost, MockCostStats, MockRecentCost, MockTransaction } from '@/types'
 
 export const MOCK_USER_NAME = 'Canedo'
 
@@ -64,6 +64,93 @@ export const MOCK_TRANSACTIONS: MockTransaction[] = [
     totalValue: 48.0,
     direction: 'out',
     createdAt: '2026-12-17T06:30:00Z',
+  },
+]
+
+export const MOCK_COST_STATS: MockCostStats = {
+  thisMonth: 14283.80,
+  inSplits:   8400.00,
+  solo:        5883.80,
+}
+
+export const MOCK_COSTS: MockCost[] = [
+  {
+    id: 'c1',
+    costName: 'Saas Built with A.I',
+    category: 'Entertainment',
+    totalValue: 6300.00,
+    ownerPercentage: 100,
+    ownerValue: 6300.00,
+    splitCount: 0,
+    createdAt: '2026-12-22T18:30:00Z',
+  },
+  {
+    id: 'c2',
+    costName: 'Uber to Airport',
+    category: 'Travel',
+    totalValue: 48.00,
+    ownerPercentage: 100,
+    ownerValue: 48.00,
+    splitCount: 0,
+    createdAt: '2026-12-17T06:30:00Z',
+  },
+  {
+    id: 'c3',
+    costName: 'Office Lunch',
+    category: 'Lunch',
+    totalValue: 95.50,
+    ownerPercentage: 100,
+    ownerValue: 95.50,
+    splitCount: 0,
+    createdAt: '2026-12-21T12:30:00Z',
+  },
+  {
+    id: 'c4',
+    costName: 'Pizza with Lady',
+    category: 'Dinner',
+    totalValue: 208.90,
+    ownerPercentage: 50,
+    ownerValue: 104.45,
+    groupId: 'g1',
+    groupName: 'Friends',
+    splitCount: 1,
+    createdAt: '2026-12-23T20:00:00Z',
+  },
+  {
+    id: 'c5',
+    costName: 'Flight London',
+    category: 'Travel',
+    totalValue: 3400.00,
+    ownerPercentage: 33,
+    ownerValue: 1122.00,
+    groupId: 'g2',
+    groupName: 'London Trip',
+    splitCount: 2,
+    createdAt: '2026-12-20T09:15:00Z',
+  },
+  {
+    id: 'c6',
+    costName: 'Concert Tickets',
+    category: 'Entertainment',
+    totalValue: 450.00,
+    ownerPercentage: 50,
+    ownerValue: 225.00,
+    groupId: 'g1',
+    groupName: 'Friends',
+    splitCount: 1,
+    createdAt: '2026-12-23T19:00:00Z',
+  },
+  {
+    id: 'c7',
+    costName: 'Road Trip Fuel',
+    category: 'Travel',
+    totalValue: 180.00,
+    ownerPercentage: 34,
+    ownerValue: 61.20,
+    groupId: 'g2',
+    groupName: 'London Trip',
+    splitCount: 2,
+    createdAt: '2026-12-22T10:00:00Z',
   },
 ]
 
