@@ -1,4 +1,4 @@
-import type { MockCost, MockCostStats, MockRecentCost, MockTransaction } from '@/types'
+import type { MockCost, MockCostStats, MockGroup, MockRecentCost, MockTransaction } from '@/types'
 
 export const MOCK_USER_NAME = 'Canedo'
 
@@ -151,6 +151,53 @@ export const MOCK_COSTS: MockCost[] = [
     groupName: 'London Trip',
     splitCount: 2,
     createdAt: '2026-12-22T10:00:00Z',
+  },
+]
+
+export const MOCK_GROUPS: MockGroup[] = [
+  {
+    id: 'g1',
+    name: 'Friends',
+    category: 'Dinner',
+    members: [
+      { id: 'm2', name: 'Isa' },
+      { id: 'm3', name: 'Rafa' },
+    ],
+    createdAt: '2026-11-01T10:00:00Z',
+  },
+  {
+    id: 'g2',
+    name: 'London Trip',
+    category: 'Travel',
+    members: [
+      { id: 'm2', name: 'Isa' },
+      { id: 'm4', name: 'Brenda' },
+      { id: 'm5', name: 'Diego' },
+    ],
+    createdAt: '2026-11-15T08:00:00Z',
+  },
+  {
+    id: 'g3',
+    name: 'Work Team',
+    category: 'Lunch',
+    members: [
+      { id: 'm5', name: 'Diego' },
+      { id: 'm6', name: 'Artur' },
+    ],
+    createdAt: '2026-12-01T09:00:00Z',
+  },
+  {
+    id: 'g4',
+    name: 'Weekend Entertainment',
+    category: 'Entertainment',
+    members: [
+      { id: 'm2', name: 'Isa' },
+      { id: 'm3', name: 'Rafa' },
+      { id: 'm4', name: 'Brenda' },
+      { id: 'm5', name: 'Diego' },
+      { id: 'm6', name: 'Artur' },
+    ],
+    createdAt: '2026-12-10T14:00:00Z',
   },
 ]
 

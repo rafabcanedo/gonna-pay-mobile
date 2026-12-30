@@ -121,3 +121,27 @@ export type StatCardProps = {
   label: string
   value: number
 }
+
+export type MockGroupMember = {
+  id: string
+  name: string
+}
+
+export type MockGroup = {
+  id: string
+  name: string
+  category: TransactionCategory
+  members: MockGroupMember[]
+  createdAt: string
+}
+
+export type GroupCategoryFilter = 'all' | TransactionCategory
+
+export type GroupCategoryTabsProps = {
+  selected: GroupCategoryFilter
+  onChange: (value: GroupCategoryFilter) => void
+}
+
+export type GroupCardProps = {
+  group: MockGroup
+}
