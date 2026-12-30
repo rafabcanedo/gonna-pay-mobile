@@ -145,3 +145,34 @@ export type GroupCategoryTabsProps = {
 export type GroupCardProps = {
   group: MockGroup
 }
+
+export type MockContact = {
+  id: string
+  name: string
+  email: string
+  phone: string
+  category: ContactCategory
+  sharedCosts: number
+  totalSplitValue: number
+}
+
+export type MockContactFrequency = {
+  contactId: string
+  contactName: string
+  sharedCosts: number
+}
+
+export type ContactCategoryFilter = 'all' | ContactCategory
+
+export type ContactCategoryTabsProps = {
+  selected: ContactCategoryFilter
+  onChange: (value: ContactCategoryFilter) => void
+}
+
+export type ContactFrequentListProps = {
+  contacts: MockContactFrequency[]
+}
+
+export type ContactItemProps = {
+  contact: MockContact
+}

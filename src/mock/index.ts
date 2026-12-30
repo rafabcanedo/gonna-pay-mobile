@@ -1,4 +1,4 @@
-import type { MockCost, MockCostStats, MockGroup, MockRecentCost, MockTransaction } from '@/types'
+import type { MockContact, MockContactFrequency, MockCost, MockCostStats, MockGroup, MockRecentCost, MockTransaction } from '@/types'
 
 export const MOCK_USER_NAME = 'Canedo'
 
@@ -199,6 +199,22 @@ export const MOCK_GROUPS: MockGroup[] = [
     ],
     createdAt: '2026-12-10T14:00:00Z',
   },
+]
+
+export const MOCK_CONTACT_LIST: MockContact[] = [
+  { id: 'ct1', name: 'Isa',    email: 'isa@email.com',    phone: '+55 11 91234-5678', category: 'Friend', sharedCosts: 4, totalSplitValue: 320.00 },
+  { id: 'ct2', name: 'Brenda', email: 'brenda@email.com', phone: '+55 11 92345-6789', category: 'Family', sharedCosts: 2, totalSplitValue: 180.00 },
+  { id: 'ct3', name: 'Diego',  email: 'diego@email.com',  phone: '+55 11 93456-7890', category: 'Work',   sharedCosts: 7, totalSplitValue: 940.00 },
+  { id: 'ct4', name: 'Artur',  email: 'artur@email.com',  phone: '+55 11 94567-8901', category: 'Work',   sharedCosts: 3, totalSplitValue: 450.00 },
+  { id: 'ct5', name: 'Rafa',   email: 'rafa@email.com',   phone: '+55 11 95678-9012', category: 'Friend', sharedCosts: 1, totalSplitValue: 95.00  },
+]
+
+export const MOCK_CONTACT_FREQUENCY: MockContactFrequency[] = [
+  { contactId: 'ct3', contactName: 'Diego',  sharedCosts: 7 },
+  { contactId: 'ct1', contactName: 'Isa',    sharedCosts: 4 },
+  { contactId: 'ct4', contactName: 'Artur',  sharedCosts: 3 },
+  { contactId: 'ct2', contactName: 'Brenda', sharedCosts: 2 },
+  { contactId: 'ct5', contactName: 'Rafa',   sharedCosts: 1 },
 ]
 
 export const MOCK_RECENT_COSTS: MockRecentCost[] = [

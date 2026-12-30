@@ -1,4 +1,4 @@
-import type { ActionProps, CostFilterValue, GroupCategoryFilter, IconProps, ThemeMode } from '@/types'
+import type { ActionProps, ContactCategoryFilter, CostFilterValue, GroupCategoryFilter, IconProps, ThemeMode } from '@/types'
 import type { ReactElement } from 'react'
 import { Banknote, Handshake, Receipt, Users, Sun, Moon, Monitor } from 'lucide-react-native'
 import { Colors } from './theme'
@@ -49,6 +49,13 @@ export const GROUP_CATEGORY_OPTIONS: { label: string; value: GroupCategoryFilter
 ]
 
 export const GROUP_AVATAR_LIMIT = 4
+
+export const CONTACT_CATEGORY_OPTIONS: { label: string; value: ContactCategoryFilter }[] = [
+  { label: 'All',    value: 'all'    },
+  { label: 'Family', value: 'Family' },
+  { label: 'Friend', value: 'Friend' },
+  { label: 'Work',   value: 'Work'   },
+]
 
 export const BUTTON_VARIANT_STYLES = {
   primary: (colors: ThemeColors) => ({
