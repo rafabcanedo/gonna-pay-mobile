@@ -40,8 +40,9 @@ export default function ConfigsScreen() {
         <SettingsRow
           Icon={<UserRound size={18} color={colors.textSecondary} />}
           label="Rafael Canedo"
-          sublabel="rafacanedocontato@gmail.com"
+          sublabel="canedotest@gonnapay.com"
           right={<ChevronRight size={18} color={colors.textSecondary} />}
+          onPress={() => router.push('/profile')}
         />
       </View>
 

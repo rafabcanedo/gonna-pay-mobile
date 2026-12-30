@@ -1,6 +1,6 @@
-import { useState } from 'react'
 import { useTheme } from '@/hooks/use-theme'
-import { Plus, QrCode, Eye, EyeOff } from 'lucide-react-native'
+import { Eye, EyeOff, Plus, QrCode } from 'lucide-react-native'
+import { useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 export function DashboardStats() {
@@ -32,7 +32,7 @@ export function DashboardStats() {
           </TouchableOpacity>
         </View>
         <Text className="font-bold text-on-primary dark:text-on-primary-dark" style={{ fontSize: 40 }}>
-          {isVisible ? '$14.283,80' : '*****'}
+          {isVisible ? 'R$14.283,80' : '*****'}
         </Text>
       </View>
     </View>

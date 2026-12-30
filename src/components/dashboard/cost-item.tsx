@@ -1,10 +1,10 @@
-import { View, Text } from 'react-native'
-import { TRANSACTION_VALUE_COLORS } from '@/constants'
 import { CategoryBadge } from '@/components/ui/category-badge'
+import { TRANSACTION_VALUE_COLORS } from '@/constants'
 import type { MockTransaction } from '@/types'
+import { Text, View } from 'react-native'
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  return new Date(iso).toLocaleDateString('pt-br', { month: 'short', day: 'numeric' })
 }
 
 function contactsLabel(contacts?: string[]): string | null {
@@ -17,7 +17,7 @@ export function CostItem({ item }: { item: MockTransaction }) {
   const initials = item.costName.trim().slice(0, 2).toUpperCase()
   const isIncoming = item.direction === 'in'
   const valueColor = isIncoming ? TRANSACTION_VALUE_COLORS.incoming : TRANSACTION_VALUE_COLORS.outgoing
-  const formattedValue = `${isIncoming ? '+' : '−'} $${item.totalValue.toFixed(2)}`
+  const formattedValue = `${isIncoming ? '+' : '−'} R$${item.totalValue.toFixed(2)}`
   const contact = contactsLabel(item.contacts)
 
   return (
